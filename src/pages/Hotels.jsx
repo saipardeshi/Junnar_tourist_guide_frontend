@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-
-const API = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+import { getHotels, hotelPhotoUrl } from "../services/api";
+import { errorMessage } from "../utils/errors";
 
 const TYPE_FILTERS = ["All", "Hotel", "Lodge", "Resort", "Homestay", "Restaurant"];
 
@@ -13,49 +12,44 @@ const TYPE_COLORS = {
   Restaurant: { bg: "rgba(59,130,246,0.9)", text: "#fff" },
 };
 
-const TYPE_ICONS = {
-  All:      "",
-  Hotel:    "",
-  Lodge:    "",
-  Resort:   "",
-  Homestay: "",
-};
-
-const MEAL_ICONS = {
-  breakfast: "",
-  lunch:     "",
-  dinner:    "",
-};
+const MEALS = ["breakfast", "lunch", "dinner"];
+const CLOSED_LABELS = { CLOSED_PERMANENTLY: "Permanently closed", CLOSED_TEMPORARILY: "Temporarily closed" };
+const capitalize = (m) => m.charAt(0).toUpperCase() + m.slice(1);
 
 export default function Hotels() {
   const [hotels, setHotels]           = useState([]);
   const [loading, setLoading]         = useState(true);
+  const [error, setError]             = useState("");
+  const [reloadKey, setReloadKey]     = useState(0);    // bumped by "Try again"
   const [activeType, setActiveType]   = useState("All");
   const [expanded, setExpanded]       = useState(null); // hotel id expanded
   const [mealTab, setMealTab]         = useState({});   // {hotelId: "breakfast"|"lunch"|"dinner"}
 
   useEffect(() => {
+    // Only the latest request may update the page: when the filter changes (or the page
+    // closes) before a slow reply arrives, that stale reply is ignored.
+    let isLatest = true;
     const fetchData = async () => {
       setLoading(true);
-      const url = activeType === "All"
-        ? `${API}/hotels`
-        : `${API}/hotels/type/${activeType}`;
+      setError("");
       try {
-        const res = await axios.get(url);
-        setHotels(res.data);
+        const res = await getHotels(activeType);
+        if (isLatest) setHotels(res.data);
       } catch (err) {
-        console.error(err);
+        if (!isLatest) return;
+        setHotels([]);   // never leave the previous filter's hotels under the new button
+        setError(errorMessage(err, "Couldn't load hotels. Please try again."));
       } finally {
-        setLoading(false);
+        if (isLatest) setLoading(false);
       }
     };
     fetchData();
-  }, [activeType]);
+    return () => { isLatest = false; };
+  }, [activeType, reloadKey]);
 
   const toggleExpand = (id) => setExpanded(prev => prev === id ? null : id);
-  const getMealTab   = (id) => mealTab[id] || "breakfast";
   const setHotelMealTab = (id, tab) => setMealTab(prev => ({ ...prev, [id]: tab }));
-  const filtered = hotels; 
+
   return (
     <div style={s.page}>
 
@@ -66,7 +60,7 @@ export default function Hotels() {
           HOTELS & <span style={{ color: "#E8520A" }}>LODGES</span>
         </h1>
         <p style={s.subtitle}>
-          {hotels.length} places · Rooms, meals & booking info
+          {!loading && !error && `${hotels.length} places · `}Rooms, meals & booking info
         </p>
       </div>
 
@@ -78,7 +72,7 @@ export default function Hotels() {
             onClick={() => setActiveType(t)}
             style={{ ...s.filterBtn, ...(activeType === t ? s.filterBtnActive : {}) }}
           >
-            {TYPE_ICONS[t]} {t}
+            {t}
           </button>
         ))}
       </div>
@@ -88,20 +82,24 @@ export default function Hotels() {
         <div style={s.skeletonGrid}>
           {[...Array(4)].map((_, i) => <div key={i} style={s.skeleton} />)}
         </div>
-      ) : filtered.length === 0 ? (
+      ) : error ? (
+        <div style={s.empty} role="alert">
+          <p>{error}</p>
+          <button style={s.retryBtn} onClick={() => setReloadKey(k => k + 1)}>Try again</button>
+        </div>
+      ) : hotels.length === 0 ? (
         <div style={s.empty}>
-          <div style={{ fontSize: "3rem" }}></div>
           <p>No hotels found.</p>
         </div>
       ) : (
         <div style={s.grid}>
-          {filtered.map(hotel => (
+          {hotels.map(hotel => (
             <HotelCard
               key={hotel.id}
               hotel={hotel}
               isExpanded={expanded === hotel.id}
               onToggle={() => toggleExpand(hotel.id)}
-              mealTab={getMealTab(hotel.id)}
+              mealTab={mealTab[hotel.id]}
               onMealTab={tab => setHotelMealTab(hotel.id, tab)}
             />
           ))}
@@ -115,10 +113,11 @@ export default function Hotels() {
 function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
   const [hovered, setHovered]   = useState(false);
   const [imgIdx, setImgIdx]     = useState(0);
+  const [photoFailed, setPhotoFailed] = useState(false);   // Google photo didn't load
   const badgeColor = TYPE_COLORS[hotel.type] || TYPE_COLORS["Hotel"];
   const meals = hotel.meals || {};
   // We only publish details we could confirm, so any of these may be missing for a hotel.
-  const servedMeals = ["breakfast", "lunch", "dinner"].filter(m => meals[`${m}Available`]);
+  const servedMeals = MEALS.filter(m => meals[`${m}Available`]);
   const hasFoodInfo = servedMeals.length > 0 || meals.cuisineType || meals.mealPriceRange;
 
   const activeMealContent = {
@@ -126,6 +125,23 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
     lunch:     meals.lunchAvailable     ? meals.lunchMenu     : null,
     dinner:    meals.dinnerAvailable    ? meals.dinnerMenu     : null,
   };
+  // Tabs exist only for meals with a menu; until the visitor picks one, show the first of
+  // them (not always breakfast, which may have no menu).
+  const menuTabs = MEALS.filter(m => activeMealContent[m]);
+  const currentMealTab = menuTabs.includes(mealTab) ? mealTab : menuTabs[0];
+  const hasImages = hotel.images && hotel.images.length > 0;
+
+  // Live details from Google Maps (present only when the hotel is linked to a Google place and
+  // Google answered). Our own details fill any gap, so the card works with or without them.
+  const g = hotel.google || null;
+  const googlePhoto = !hasImages && !photoFailed && g?.photo ? g.photo : null;
+  const rating = g?.rating ?? (hotel.rating > 0 ? hotel.rating : null);
+  const reviewCount = g?.rating != null ? g.reviewCount : null;
+  const phone = hotel.phone || g?.phone;
+  const website = hotel.website || g?.website;
+  const mapsUrl = g?.mapsUrl || hotel.googleMapsUrl;
+  const closedLabel = CLOSED_LABELS[g?.businessStatus];
+  const statusLabel = closedLabel || (g?.openNow == null ? null : g.openNow ? "Open now" : "Closed now");
 
   return (
     <div
@@ -133,9 +149,9 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* ── Image ── */}
-      <div style={s.imgWrap}>
-        {hotel.images && hotel.images.length > 0 ? (
+      {/* ── Image (a slim header strip for the badges when there are no photos) ── */}
+      <div style={{ ...s.imgWrap, ...(hasImages || googlePhoto ? {} : s.imgWrapEmpty) }}>
+        {hasImages && (
           <>
             <img src={hotel.images[imgIdx]} alt={hotel.name} style={s.img} />
             {hotel.images.length > 1 && (
@@ -147,10 +163,21 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
               </>
             )}
           </>
-        ) : (
-          <div style={s.imgPlaceholder}>
-            <span style={{ fontSize: "4rem" }}>{TYPE_ICONS[hotel.type] || ""}</span>
-          </div>
+        )}
+
+        {/* Google photo, with the photographer credit Google requires */}
+        {googlePhoto && (
+          <>
+            <img src={hotelPhotoUrl(googlePhoto.name)} alt={hotel.name} style={s.img}
+                 loading="lazy" onError={() => setPhotoFailed(true)} />
+            {googlePhoto.authorName && (googlePhoto.authorUrl ? (
+              <a href={googlePhoto.authorUrl} target="_blank" rel="noopener noreferrer" style={s.photoCredit}>
+                Photo: {googlePhoto.authorName}
+              </a>
+            ) : (
+              <span style={s.photoCredit}>Photo: {googlePhoto.authorName}</span>
+            ))}
+          </>
         )}
 
         {/* Type badge */}
@@ -159,9 +186,12 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
         </span>
 
         {/* Rating */}
-        {hotel.rating > 0 && (
-          <span style={s.ratingBadge}>
-            <span style={{ color: "#facc15" }}>★</span> {hotel.rating}
+        {rating != null && (
+          <span style={s.ratingBadge} title={g?.rating != null ? "Google rating" : undefined}>
+            <span style={{ color: "#facc15" }}>★</span> {rating}
+            {reviewCount != null && (
+              <span style={s.reviewCount}>({reviewCount.toLocaleString("en-IN")})</span>
+            )}
           </span>
         )}
       </div>
@@ -171,10 +201,16 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
         <h3 style={s.name}>{hotel.name}</h3>
         {hotel.address && <p style={s.address}> {hotel.address}</p>}
 
+        {statusLabel && (
+          <span style={{ ...s.statusPill, ...(statusLabel === "Open now" ? s.statusOpen : s.statusClosed) }}>
+            {statusLabel}
+          </span>
+        )}
+
         {/* Price */}
         <div style={s.priceRow}>
           <span style={s.price}>
-            {hotel.priceRange || (hotel.phone ? "Call for current rates" : "Rates not listed")}
+            {hotel.priceRange || (phone ? "Call for current rates" : "Rates not listed")}
           </span>
         </div>
 
@@ -198,7 +234,7 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
           <div style={s.mealPills}>
             {servedMeals.map(m => (
               <span key={m} style={{ ...s.mealPill, ...s.mealPillOn }}>
-                {MEAL_ICONS[m]} {m.charAt(0).toUpperCase() + m.slice(1)}
+                {capitalize(m)}
               </span>
             ))}
           </div>
@@ -246,29 +282,35 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
                   {meals.mealPriceRange && <span style={s.mealMetaItem}> {meals.mealPriceRange}</span>}
                 </div>
 
-                {/* Meal tab switcher */}
-                <div style={s.mealTabs}>
-                  {["breakfast", "lunch", "dinner"].map(m => {
-                    // A tab is only useful when there is a menu to show.
-                    if (!activeMealContent[m]) return null;
-                    return (
-                      <button
-                        key={m}
-                        onClick={() => onMealTab(m)}
-                        style={{ ...s.mealTab, ...(mealTab === m ? s.mealTabActive : {}) }}
-                      >
-                        {MEAL_ICONS[m]} {m.charAt(0).toUpperCase() + m.slice(1)}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Meal content */}
-                {activeMealContent[mealTab] && (
-                  <div style={s.mealContent}>
-                    {activeMealContent[mealTab]}
-                  </div>
+                {/* Meal tab switcher + menu */}
+                {menuTabs.length > 0 && (
+                  <>
+                    <div style={s.mealTabs}>
+                      {menuTabs.map(m => (
+                        <button
+                          key={m}
+                          onClick={() => onMealTab(m)}
+                          style={{ ...s.mealTab, ...(currentMealTab === m ? s.mealTabActive : {}) }}
+                        >
+                          {capitalize(m)}
+                        </button>
+                      ))}
+                    </div>
+                    <div style={s.mealContent}>
+                      {activeMealContent[currentMealTab]}
+                    </div>
+                  </>
                 )}
+              </div>
+            )}
+
+            {/* Opening hours (from Google) */}
+            {g?.openingHours?.length > 0 && (
+              <div style={s.section}>
+                <h4 style={s.sectionTitle}>Opening Hours</h4>
+                <ul style={s.hoursList}>
+                  {g.openingHours.map(line => <li key={line}>{line}</li>)}
+                </ul>
               </div>
             )}
 
@@ -276,9 +318,9 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
             <div style={s.section}>
               <h4 style={s.sectionTitle}> Contact & Booking</h4>
               <div style={s.contactGrid}>
-                {hotel.phone && (
-                  <a href={`tel:${hotel.phone}`} style={s.contactBtn}>
-                     {hotel.phone}
+                {phone && (
+                  <a href={`tel:${phone}`} style={s.contactBtn}>
+                     {phone}
                   </a>
                 )}
                 {hotel.email && (
@@ -286,13 +328,13 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
                      {hotel.email}
                   </a>
                 )}
-                {hotel.website && (
-                  <a href={hotel.website} target="_blank" rel="noopener noreferrer" style={s.contactBtn}>
+                {website && (
+                  <a href={website} target="_blank" rel="noopener noreferrer" style={s.contactBtn}>
                      Visit Website
                   </a>
                 )}
-                {hotel.googleMapsUrl && (
-                  <a href={hotel.googleMapsUrl} target="_blank" rel="noopener noreferrer"
+                {mapsUrl && (
+                  <a href={mapsUrl} target="_blank" rel="noopener noreferrer"
                     style={{ ...s.contactBtn, ...s.mapsBtn }}>
                      Open in Maps
                   </a>
@@ -300,18 +342,21 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
               </div>
 
               {/* Book Now CTA - only when there is a way to reach them */}
-              {(hotel.phone || hotel.email) && (
+              {(phone || hotel.email) && (
                 <a
-                  href={hotel.phone ? `tel:${hotel.phone}` : `mailto:${hotel.email}`}
+                  href={phone ? `tel:${phone}` : `mailto:${hotel.email}`}
                   style={s.bookBtn}
                 >
-                  {hotel.phone ? "Book Now — Call Hotel" : "Book Now — Email Hotel"}
+                  {phone ? "Book Now — Call Hotel" : "Book Now — Email Hotel"}
                 </a>
               )}
             </div>
 
           </div>
         )}
+
+        {/* Google's terms require crediting Google Maps wherever its data is shown */}
+        {g && <p style={s.googleCredit}>Rating, photo &amp; hours from Google Maps</p>}
       </div>
     </div>
   );
@@ -332,6 +377,7 @@ const s = {
   skeletonGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", gap: "1.2rem" },
   skeleton:   { height: "460px", background: "#111", borderRadius: "16px", border: "1px solid #1e1e1e" },
   empty:      { textAlign: "center", color: "#555", padding: "5rem 0", fontSize: "1.1rem" },
+  retryBtn:   { marginTop: "1rem", padding: "0.55rem 1.4rem", borderRadius: "20px", border: "1px solid #E8520A", background: "rgba(232,82,10,0.12)", color: "#E8520A", fontSize: "0.85rem", cursor: "pointer" },
   grid:       { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", gap: "1.2rem" },
 
   card:       { background: "#111", border: "1px solid #1e1e1e", borderRadius: "16px", overflow: "hidden", transition: "all 0.3s" },
@@ -339,7 +385,14 @@ const s = {
 
   imgWrap:    { position: "relative", height: "220px", overflow: "hidden", background: "#0d0d0d" },
   img:        { width: "100%", height: "100%", objectFit: "cover" },
-  imgPlaceholder: { width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#161616" },
+  imgWrapEmpty: { height: "48px", background: "linear-gradient(135deg,#161616,#1c1c1c)", borderBottom: "1px solid #1e1e1e" },
+  photoCredit: { position: "absolute", bottom: "8px", right: "8px", maxWidth: "70%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", background: "rgba(0,0,0,0.6)", color: "rgba(255,255,255,0.85)", fontSize: "0.66rem", padding: "2px 8px", borderRadius: "4px", textDecoration: "none" },
+  reviewCount: { color: "#aaa", fontWeight: "500", marginLeft: "2px" },
+  statusPill:  { display: "inline-block", fontSize: "0.7rem", fontWeight: "700", padding: "2px 10px", borderRadius: "20px", marginBottom: "0.7rem" },
+  statusOpen:  { background: "rgba(16,185,129,0.12)", color: "#10b981", border: "1px solid rgba(16,185,129,0.25)" },
+  statusClosed:{ background: "rgba(239,68,68,0.1)", color: "#f87171", border: "1px solid rgba(239,68,68,0.3)" },
+  hoursList:   { listStyle: "none", padding: 0, margin: 0, color: "#888", fontSize: "0.8rem", lineHeight: "1.8" },
+  googleCredit:{ color: "#555", fontSize: "0.68rem", marginTop: "0.8rem", textAlign: "right" },
   imgArrow:   { position: "absolute", top: "50%", transform: "translateY(-50%)", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", width: "30px", height: "30px", borderRadius: "50%", fontSize: "16px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 },
   badge:      { position: "absolute", top: "10px", left: "10px", padding: "0.2rem 0.7rem", borderRadius: "4px", fontSize: "0.7rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em" },
   ratingBadge:{ position: "absolute", top: "10px", right: "10px", background: "rgba(0,0,0,0.75)", color: "#fff", padding: "0.25rem 0.7rem", borderRadius: "6px", fontSize: "0.78rem", fontWeight: "700", display: "flex", alignItems: "center", gap: "4px", backdropFilter: "blur(4px)", border: "1px solid rgba(255,255,255,0.08)" },

@@ -1,7 +1,9 @@
 import axios from "axios";
 
+export const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080/api",
+  baseURL: API_BASE_URL,
   // Render's free tier needs up to ~50s to wake from sleep. Without a timeout a request to a
   // sleeping or unreachable server leaves buttons spinning forever ("Creating account...").
   timeout: 60000,
@@ -39,6 +41,14 @@ export const getProfile        = ()         => API.get("/user/profile");
 export const updateProfile     = (data)     => API.put("/user/profile", data);
 export const toggleFavourite   = (placeId)  => API.post(`/user/favourites/${placeId}`);
 export const getFavourites     = ()         => API.get("/user/favourites");
+
+// HOTELS — type "All" (or none) lists every hotel
+export const getHotels = (type) =>
+  API.get(!type || type === "All" ? "/hotels" : `/hotels/type/${encodeURIComponent(type)}`);
+
+// A hotel's Google photo, loaded through our backend so the Google API key stays private
+export const hotelPhotoUrl = (photoName) =>
+  `${API_BASE_URL}/hotels/photo?name=${encodeURIComponent(photoName)}`;
 
 // EVENTS
 export const getEvents         = ()      => API.get("/events");
