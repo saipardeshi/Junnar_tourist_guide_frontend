@@ -3,13 +3,14 @@ import axios from "axios";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
 
-const TYPE_FILTERS = ["All", "Hotel", "Lodge", "Resort", "Homestay"];
+const TYPE_FILTERS = ["All", "Hotel", "Lodge", "Resort", "Homestay", "Restaurant"];
 
 const TYPE_COLORS = {
   Hotel:    { bg: "rgba(232,82,10,0.9)",   text: "#fff" },
   Lodge:    { bg: "rgba(139,92,246,0.9)",  text: "#fff" },
   Resort:   { bg: "rgba(16,185,129,0.9)",  text: "#fff" },
   Homestay: { bg: "rgba(245,158,11,0.9)",  text: "#111" },
+  Restaurant: { bg: "rgba(59,130,246,0.9)", text: "#fff" },
 };
 
 const TYPE_ICONS = {
@@ -65,7 +66,7 @@ export default function Hotels() {
           HOTELS & <span style={{ color: "#E8520A" }}>LODGES</span>
         </h1>
         <p style={s.subtitle}>
-          {hotels.length} places to stay · Rooms, meals & booking info
+          {hotels.length} places · Rooms, meals & booking info
         </p>
       </div>
 
@@ -116,6 +117,9 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
   const [imgIdx, setImgIdx]     = useState(0);
   const badgeColor = TYPE_COLORS[hotel.type] || TYPE_COLORS["Hotel"];
   const meals = hotel.meals || {};
+  // We only publish details we could confirm, so any of these may be missing for a hotel.
+  const servedMeals = ["breakfast", "lunch", "dinner"].filter(m => meals[`${m}Available`]);
+  const hasFoodInfo = servedMeals.length > 0 || meals.cuisineType || meals.mealPriceRange;
 
   const activeMealContent = {
     breakfast: meals.breakfastAvailable ? meals.breakfastMenu : null,
@@ -155,19 +159,23 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
         </span>
 
         {/* Rating */}
-        <span style={s.ratingBadge}>
-          <span style={{ color: "#facc15" }}>★</span> {hotel.rating}
-        </span>
+        {hotel.rating > 0 && (
+          <span style={s.ratingBadge}>
+            <span style={{ color: "#facc15" }}>★</span> {hotel.rating}
+          </span>
+        )}
       </div>
 
       {/* ── Card Body ── */}
       <div style={s.body}>
         <h3 style={s.name}>{hotel.name}</h3>
-        <p style={s.address}> {hotel.address}</p>
+        {hotel.address && <p style={s.address}> {hotel.address}</p>}
 
         {/* Price */}
         <div style={s.priceRow}>
-          <span style={s.price}>{hotel.priceRange}</span>
+          <span style={s.price}>
+            {hotel.priceRange || (hotel.phone ? "Call for current rates" : "Rates not listed")}
+          </span>
         </div>
 
         {/* Amenities */}
@@ -185,25 +193,21 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
         )}
 
         {/* Meal availability pills */}
-        <div style={s.mealPills}>
-          {["breakfast", "lunch", "dinner"].map(m => {
-            const available = m === "breakfast" ? meals.breakfastAvailable
-                            : m === "lunch"     ? meals.lunchAvailable
-                            :                    meals.dinnerAvailable;
-            return (
-              <span key={m} style={{
-                ...s.mealPill,
-                ...(available ? s.mealPillOn : s.mealPillOff),
-              }}>
+        {/* Only confirmed meals are listed; a missing one means "unknown", not "unavailable". */}
+        {servedMeals.length > 0 && (
+          <div style={s.mealPills}>
+            {servedMeals.map(m => (
+              <span key={m} style={{ ...s.mealPill, ...s.mealPillOn }}>
                 {MEAL_ICONS[m]} {m.charAt(0).toUpperCase() + m.slice(1)}
               </span>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Expand / Collapse */}
         <button style={s.expandBtn} onClick={onToggle}>
-          {isExpanded ? "Hide Details ▲" : "View Rooms & Meals ▼"}
+          {isExpanded ? "Hide Details ▲"
+            : hotel.type === "Restaurant" ? "View Details ▼" : "View Rooms & Meals ▼"}
         </button>
 
         {/* ── Expanded Details ── */}
@@ -218,8 +222,8 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
                   {hotel.roomTypes.map((room, i) => (
                     <div key={i} style={s.roomCard}>
                       <div style={s.roomName}>{room.name}</div>
-                      <div style={s.roomPrice}>{room.price}</div>
-                      <div style={s.roomCapacity}>👥 {room.capacity}</div>
+                      {room.price && <div style={s.roomPrice}>{room.price}</div>}
+                      {room.capacity && <div style={s.roomCapacity}>👥 {room.capacity}</div>}
                       <div style={s.roomFeatures}>
                         {room.features?.map(f => (
                           <span key={f} style={s.roomFeature}>{f}</span>
@@ -232,23 +236,21 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
             )}
 
             {/* Meal Details */}
-            {meals && (
+            {hasFoodInfo && (
               <div style={s.section}>
                 <h4 style={s.sectionTitle}>Food & Meals</h4>
 
                 {/* Cuisine & price */}
                 <div style={s.mealMeta}>
-                  <span style={s.mealMetaItem}> {meals.cuisineType}</span>
-                  <span style={s.mealMetaItem}> {meals.mealPriceRange}</span>
+                  {meals.cuisineType && <span style={s.mealMetaItem}> {meals.cuisineType}</span>}
+                  {meals.mealPriceRange && <span style={s.mealMetaItem}> {meals.mealPriceRange}</span>}
                 </div>
 
                 {/* Meal tab switcher */}
                 <div style={s.mealTabs}>
                   {["breakfast", "lunch", "dinner"].map(m => {
-                    const avail = m === "breakfast" ? meals.breakfastAvailable
-                                : m === "lunch"     ? meals.lunchAvailable
-                                :                    meals.dinnerAvailable;
-                    if (!avail) return null;
+                    // A tab is only useful when there is a menu to show.
+                    if (!activeMealContent[m]) return null;
                     return (
                       <button
                         key={m}
@@ -297,13 +299,15 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
                 )}
               </div>
 
-              {/* Book Now CTA */}
-              <a
-                href={hotel.phone ? `tel:${hotel.phone}` : (hotel.email ? `mailto:${hotel.email}` : "#")}
-                style={s.bookBtn}
-              >
-                 Book Now — Call Hotel
-              </a>
+              {/* Book Now CTA - only when there is a way to reach them */}
+              {(hotel.phone || hotel.email) && (
+                <a
+                  href={hotel.phone ? `tel:${hotel.phone}` : `mailto:${hotel.email}`}
+                  style={s.bookBtn}
+                >
+                  {hotel.phone ? "Book Now — Call Hotel" : "Book Now — Email Hotel"}
+                </a>
+              )}
             </div>
 
           </div>
