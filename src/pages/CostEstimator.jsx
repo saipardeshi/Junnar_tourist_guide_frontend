@@ -139,7 +139,7 @@ export default function CostEstimator() {
                 ].map(([icon, label, val]) => (
                   <div key={label} style={styles.breakdownRow}>
                     <span>{icon} {label}</span>
-                    <span style={{ color: val > 0 ? "#ccc" : "#444" }}>{fmt(val)}</span>
+                    <span style={{ color: val > 0 ? "#ccc" : "#858585" }}>{fmt(val)}</span>
                   </div>
                 ))}
               </div>
@@ -174,34 +174,34 @@ const styles = {
   page: { background: "#0a0a0a", minHeight: "100vh", padding: "clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem)", maxWidth: "1100px", margin: "0 auto" },
   header: { textAlign: "center", marginBottom: "3rem" },
   title: { fontFamily: "'Bebas Neue',sans-serif", fontSize: "clamp(2.2rem, 7vw, 3rem)", letterSpacing: "0.05em" },
-  subtitle: { color: "#555", marginTop: "0.5rem" },
+  subtitle: { color: "#8f8f8f", marginTop: "0.5rem" },
   grid: { display: "grid", gridTemplateColumns: "1fr 380px", gap: "1.5rem" },
   formCard: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "16px", padding: "2rem" },
   sectionLabel: { color: "#ff6b00", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "1.5rem" },
   row: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" },
   field: {},
-  label: { display: "block", color: "#555", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem", marginTop: "1.2rem" },
+  label: { display: "block", color: "#8f8f8f", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem", marginTop: "1.2rem" },
   input: { width: "100%", padding: "0.7rem 1rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "8px", color: "#fff", fontSize: "0.95rem", boxSizing: "border-box" },
   options: { display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "0.5rem" },
-  option: { background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "8px", padding: "0.7rem", cursor: "pointer", fontSize: "0.82rem", color: "#666", textAlign: "center", transition: "all 0.2s" },
+  option: { background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "8px", padding: "0.7rem", cursor: "pointer", fontSize: "0.82rem", color: "#8f8f8f", textAlign: "center", transition: "all 0.2s" },
   optionActive: { border: "1px solid rgba(255,107,0,0.5)", background: "rgba(255,107,0,0.08)", color: "#ff6b00" },
-  optionCost: { color: "#444", fontSize: "0.72rem", marginTop: "0.2rem" },
+  optionCost: { color: "#858585", fontSize: "0.72rem", marginTop: "0.2rem" },
   placeGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(160px,1fr))", gap: "0.5rem", marginTop: "0.5rem" },
-  placeChip: { padding: "0.5rem 0.8rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "6px", cursor: "pointer", fontSize: "0.82rem", color: "#666", transition: "all 0.2s" },
+  placeChip: { padding: "0.5rem 0.8rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "6px", cursor: "pointer", fontSize: "0.82rem", color: "#8f8f8f", transition: "all 0.2s" },
   placeChipActive: { border: "1px solid rgba(255,107,0,0.5)", background: "rgba(255,107,0,0.08)", color: "#ff6b00" },
   fee: { color: "#ef4444", fontSize: "0.72rem" },
   calcBtn: { width: "100%", marginTop: "1.5rem", padding: "0.9rem", background: "#ff6b00", color: "#fff", border: "none", borderRadius: "10px", fontWeight: "700", fontSize: "1rem" },
   resultCard: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "16px", padding: "1.8rem", marginBottom: "1rem" },
   resultTitle: { color: "#ff6b00", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "1.5rem" },
   totalBox: { textAlign: "center", padding: "1.5rem", background: "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.2)", borderRadius: "12px", marginBottom: "1.5rem" },
-  totalLabel: { color: "#666", fontSize: "0.82rem", marginBottom: "0.5rem" },
+  totalLabel: { color: "#8f8f8f", fontSize: "0.82rem", marginBottom: "0.5rem" },
   totalAmount: { fontFamily: "'Bebas Neue',sans-serif", fontSize: "3rem", color: "#ff6b00", letterSpacing: "0.05em" },
-  perPerson: { color: "#555", fontSize: "0.82rem", marginTop: "0.3rem" },
+  perPerson: { color: "#8f8f8f", fontSize: "0.82rem", marginTop: "0.3rem" },
   breakdown: { display: "flex", flexDirection: "column", gap: "0.6rem" },
   breakdownRow: { display: "flex", justifyContent: "space-between", padding: "0.5rem 0", borderBottom: "1px solid #1a1a1a", fontSize: "0.88rem", color: "#888" },
   tip: { marginTop: "1rem", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.2)", borderRadius: "8px", padding: "0.8rem", color: "#10b981", fontSize: "0.82rem" },
-  emptyResult: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "16px", padding: "3rem", textAlign: "center", color: "#555", marginBottom: "1rem" },
+  emptyResult: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "16px", padding: "3rem", textAlign: "center", color: "#8f8f8f", marginBottom: "1rem" },
   tipsCard: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "12px", padding: "1.2rem" },
   tipsTitle: { color: "#ff6b00", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.8rem" },
-  tipsList: { paddingLeft: "1.2rem", color: "#666", fontSize: "0.85rem", lineHeight: "2" },
+  tipsList: { paddingLeft: "1.2rem", color: "#8f8f8f", fontSize: "0.85rem", lineHeight: "2" },
 };

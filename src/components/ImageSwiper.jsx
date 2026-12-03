@@ -3,22 +3,27 @@ import { useState } from "react";
 export default function ImageSwiper({ images = [], height = "220px", name = "" }) {
   const [current, setCurrent] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
+  const [failed, setFailed] = useState(() => new Set());   // photos that didn't load
 
-  if (!images || images.length === 0) {
+  // Photos that fail to load are skipped, so a missing file never leaves a blank card.
+  const shown = (images || []).filter(src => !failed.has(src));
+
+  if (shown.length === 0) {
     return (
-      <div style={{ ...styles.placeholder, height }}>
+      <div style={{ ...styles.placeholder, height }} role="img" aria-label={`${name} (no photo yet)`}>
         <span style={styles.placeholderIcon}>🏔️</span>
       </div>
     );
   }
 
+  const index = current % shown.length;
   const prev = (e) => {
     e?.stopPropagation();
-    setCurrent(i => (i - 1 + images.length) % images.length);
+    setCurrent((index - 1 + shown.length) % shown.length);
   };
   const next = (e) => {
     e?.stopPropagation();
-    setCurrent(i => (i + 1) % images.length);
+    setCurrent((index + 1) % shown.length);
   };
 
   const handleTouchStart = (e) => setTouchStart(e.touches[0].clientX);
@@ -37,40 +42,44 @@ export default function ImageSwiper({ images = [], height = "220px", name = "" }
     >
       {/* Image */}
       <img
-        key={current}
-        src={images[current]}
-        alt={`${name} ${current + 1}`}
+        key={shown[index]}
+        src={shown[index]}
+        alt={`${name} ${index + 1}`}
         style={styles.img}
-        onError={e => { e.target.style.display = "none"; }}
+        onError={() => setFailed(prev => new Set(prev).add(shown[index]))}
       />
 
       {/* Gradient overlay */}
       <div style={styles.gradient} />
 
       {/* Arrows — only if multiple */}
-      {images.length > 1 && (
+      {shown.length > 1 && (
         <>
-          <button style={{ ...styles.arrow, left: "8px" }} onClick={prev}>‹</button>
-          <button style={{ ...styles.arrow, right: "8px" }} onClick={next}>›</button>
+          <button style={{ ...styles.arrow, left: "8px" }} onClick={prev} aria-label="Previous photo">‹</button>
+          <button style={{ ...styles.arrow, right: "8px" }} onClick={next} aria-label="Next photo">›</button>
         </>
       )}
 
       {/* Counter badge */}
-      {images.length > 1 && (
+      {shown.length > 1 && (
         <div style={styles.counter}>
-          {current + 1} / {images.length}
+          {index + 1} / {shown.length}
         </div>
       )}
 
-      {/* Dot indicators */}
-      {images.length > 1 && (
+      {/* Dot indicators: small dots, but each sits in a finger-sized button */}
+      {shown.length > 1 && (
         <div style={styles.dots}>
-          {images.map((_, i) => (
+          {shown.map((src, i) => (
             <button
-              key={i}
+              key={src}
               onClick={e => { e.stopPropagation(); setCurrent(i); }}
-              style={{ ...styles.dot, ...(i === current ? styles.dotActive : {}) }}
-            />
+              aria-label={`Show photo ${i + 1}`}
+              aria-current={i === index}
+              style={styles.dotButton}
+            >
+              <span style={{ ...styles.dot, ...(i === index ? styles.dotActive : {}) }} />
+            </button>
           ))}
         </div>
       )}
@@ -97,8 +106,8 @@ const styles = {
   arrow: {
     position: "absolute", top: "50%", transform: "translateY(-50%)",
     background: "rgba(0,0,0,0.6)", color: "#fff", border: "none",
-    borderRadius: "50%", width: "28px", height: "28px",
-    fontSize: "1.2rem", cursor: "pointer", display: "flex",
+    borderRadius: "50%", width: "36px", height: "36px",
+    fontSize: "1.3rem", cursor: "pointer", display: "flex",
     alignItems: "center", justifyContent: "center",
     backdropFilter: "blur(4px)", zIndex: 2, lineHeight: 1,
   },
@@ -109,14 +118,17 @@ const styles = {
     fontSize: "0.7rem", backdropFilter: "blur(4px)",
   },
   dots: {
-    position: "absolute", bottom: "8px", left: "50%",
+    position: "absolute", bottom: "0", left: "50%",
     transform: "translateX(-50%)",
-    display: "flex", gap: "5px", zIndex: 2,
+    display: "flex", zIndex: 2,
+  },
+  dotButton: {
+    background: "none", border: "none", padding: "0 4px", cursor: "pointer",
+    display: "flex", alignItems: "center", justifyContent: "center", minWidth: "32px", minHeight: "32px",
   },
   dot: {
-    width: "6px", height: "6px", borderRadius: "50%",
-    background: "rgba(255,255,255,0.35)", border: "none", cursor: "pointer",
-    padding: 0, transition: "all 0.2s",
+    display: "block", width: "6px", height: "6px", borderRadius: "50%",
+    background: "rgba(255,255,255,0.45)", transition: "all 0.2s",
   },
   dotActive: {
     background: "#ff6b00", width: "18px", borderRadius: "3px",

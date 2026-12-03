@@ -80,7 +80,7 @@ export default function Contact() {
             <div style={S.successBox}>
               <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>✅</div>
               <h2 style={{ color: "#fff", marginBottom: "0.5rem" }}>Message Sent!</h2>
-              <p style={{ color: "#666", fontSize: "0.9rem", lineHeight: 1.6 }}>
+              <p style={{ color: "#8f8f8f", fontSize: "0.9rem", lineHeight: 1.6 }}>
                 Thanks for reaching out. We'll get back to you within 2–3 business days.
               </p>
               <button style={S.primaryBtn} onClick={() => { setSent(false); setForm({ name:"", email:"", subject:"", message:"" }); }}>
@@ -182,18 +182,18 @@ const S = {
   header:     { textAlign: "center", marginBottom: "2.5rem" },
   tag:        { fontSize: "10px", letterSpacing: "4px", color: "#ff6b00", textTransform: "uppercase", marginBottom: "8px", fontWeight: 700 },
   title:      { fontFamily: "'Bebas Neue',sans-serif", fontSize: "clamp(2.2rem,7vw,3rem)", letterSpacing: "0.05em", margin: 0 },
-  sub:        { color: "#555", marginTop: "0.5rem", fontSize: "0.9rem" },
+  sub:        { color: "#8f8f8f", marginTop: "0.5rem", fontSize: "0.9rem" },
   card:       { background: "#111", border: "1px solid #1e1e1e", borderRadius: 16, padding: "1.8rem" },
   cardTitle:  { color: "#fff", fontWeight: 700, fontSize: "1rem", marginBottom: "1.5rem" },
-  label:      { display: "block", color: "#555", fontSize: "0.73rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem", fontWeight: 600 },
+  label:      { display: "block", color: "#8f8f8f", fontSize: "0.73rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem", fontWeight: 600 },
   input:      { width: "100%", padding: "0.75rem 1rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 8, color: "#fff", fontSize: "0.9rem", boxSizing: "border-box", display: "block" },
   inputError: { borderColor: "rgba(239,68,68,0.5)" },
   errorMsg:   { color: "#f87171", fontSize: "0.72rem", marginTop: "0.3rem" },
   primaryBtn: { background: "linear-gradient(135deg,#ff6b00,#ff8533)", color: "#fff", border: "none", padding: "0.85rem 2rem", borderRadius: 8, fontWeight: 700, fontSize: "0.95rem", cursor: "pointer", marginTop: "0.5rem", display: "inline-block" },
   successBox: { textAlign: "center", padding: "2rem 1rem" },
   contactRow: { display: "flex", gap: "1rem", alignItems: "flex-start" },
-  contactLabel:{ color: "#555", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.2rem" },
-  contactValue:{ color: "#ccc", fontSize: "0.88rem", textDecoration: "none" },
+  contactLabel:{ color: "#8f8f8f", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.2rem" },
+  contactValue:{ color: "#ccc", fontSize: "0.88rem", textDecoration: "none", display: "inline-block", padding: "7px 0" },
   socialBtn:  { display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 0.9rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 8, color: "#888", fontSize: "0.82rem", textDecoration: "none", transition: "all 0.2s" },
 };
 

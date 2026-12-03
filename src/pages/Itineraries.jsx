@@ -122,7 +122,7 @@ export default function Itineraries() {
         <div style={styles.empty}>
           <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>🗺️</div>
           <h3 style={{ color: "#fff", marginBottom: "0.5rem" }}>No trips planned yet</h3>
-          <p style={{ color: "#555" }}>Click "+ New Itinerary" to start planning your Junnar adventure</p>
+          <p style={{ color: "#8f8f8f" }}>Click "+ New Itinerary" to start planning your Junnar adventure</p>
         </div>
       ) : (
         <div style={styles.grid}>
@@ -160,28 +160,28 @@ const styles = {
   spinner: { width: "40px", height: "40px", border: "3px solid #1e1e1e", borderTop: "3px solid #ff6b00", borderRadius: "50%" },
   header: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1rem", marginBottom: "2.5rem" },
   title: { fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2.2rem, 7vw, 3rem)", letterSpacing: "0.05em" },
-  subtitle: { color: "#555", fontSize: "0.88rem" },
+  subtitle: { color: "#8f8f8f", fontSize: "0.88rem" },
   addBtn: { background: "#ff6b00", color: "#fff", border: "none", padding: "0.7rem 1.5rem", borderRadius: "8px", fontWeight: "700", fontSize: "0.95rem" },
   cancelBtn: { background: "transparent", color: "#888", border: "1px solid #333", padding: "0.7rem 1.5rem", borderRadius: "8px", fontSize: "0.95rem" },
   formCard: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "16px", padding: "clamp(1.2rem, 3vw, 2rem)", marginBottom: "2rem" },
   formTitle: { color: "#ff6b00", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "1.5rem" },
   formGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" },
-  label: { display: "block", color: "#555", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem", marginTop: "1rem" },
+  label: { display: "block", color: "#8f8f8f", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem", marginTop: "1rem" },
   input: { width: "100%", padding: "0.75rem 1rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "8px", color: "#fff", fontSize: "0.92rem", boxSizing: "border-box" },
   placeGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "0.5rem", marginTop: "0.5rem" },
   placeOption: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.6rem 1rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: "8px", cursor: "pointer", fontSize: "0.85rem", color: "#888", transition: "all 0.2s" },
   placeOptionActive: { border: "1px solid rgba(255,107,0,0.5)", background: "rgba(255,107,0,0.08)", color: "#ff6b00" },
-  placeCat: { fontSize: "0.72rem", color: "#444" },
+  placeCat: { fontSize: "0.72rem", color: "#858585" },
   submitBtn: { marginTop: "1.5rem", background: "#ff6b00", color: "#fff", border: "none", padding: "0.8rem 2rem", borderRadius: "8px", fontWeight: "700", fontSize: "0.95rem" },
-  empty: { textAlign: "center", padding: "5rem 0", color: "#555" },
+  empty: { textAlign: "center", padding: "5rem 0", color: "#8f8f8f" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(270px, 1fr))", gap: "1rem" },
   card: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "12px", padding: "1.5rem" },
   cardTop: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.8rem" },
   cardTitle: { color: "#fff", fontSize: "1.05rem", fontWeight: "600", marginBottom: "0.4rem" },
   daysBadge: { background: "rgba(255,107,0,0.1)", color: "#ff6b00", padding: "0.2rem 0.6rem", borderRadius: "4px", fontSize: "0.78rem", fontWeight: "600" },
-  deleteBtn: { background: "none", border: "none", fontSize: "1rem", cursor: "pointer", color: "#555" },
-  cardDesc: { color: "#666", fontSize: "0.88rem", lineHeight: "1.5", marginBottom: "1rem" },
+  deleteBtn: { background: "none", border: "none", fontSize: "1rem", cursor: "pointer", color: "#8f8f8f" },
+  cardDesc: { color: "#8f8f8f", fontSize: "0.88rem", lineHeight: "1.5", marginBottom: "1rem" },
   placeTags: { display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1rem" },
   placeTag: { background: "#161616", border: "1px solid #2a2a2a", color: "#888", padding: "0.2rem 0.6rem", borderRadius: "4px", fontSize: "0.78rem" },
-  createdAt: { color: "#333", fontSize: "0.75rem", borderTop: "1px solid #1a1a1a", paddingTop: "0.8rem", marginTop: "0.5rem" },
+  createdAt: { color: "#858585", fontSize: "0.75rem", borderTop: "1px solid #1a1a1a", paddingTop: "0.8rem", marginTop: "0.5rem" },
 };

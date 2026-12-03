@@ -65,6 +65,22 @@ describe("Hotels page with incomplete hotel details", () => {
     expect(screen.getByRole("link", { name: /open in maps/i })).toBeInTheDocument();
   });
 
+  it("'+N more' reveals the hidden amenities and can collapse them again", async () => {
+    getHotels.mockResolvedValueOnce({ data: [{ ...sparse, amenities: ["A1", "A2", "A3", "A4", "Banquet Hall", "Free Parking"] }] });
+    const user = userEvent.setup();
+    render(<Hotels />);
+
+    expect(await screen.findByText("✓ A4")).toBeInTheDocument();
+    expect(screen.queryByText("✓ Banquet Hall")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "+2 more" }));
+    expect(screen.getByText("✓ Banquet Hall")).toBeInTheDocument();
+    expect(screen.getByText("✓ Free Parking")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Show less" }));
+    expect(screen.queryByText("✓ Banquet Hall")).not.toBeInTheDocument();
+  });
+
   it("still shows a rating when there is one", async () => {
     getHotels.mockResolvedValueOnce({ data: [{ ...sparse, rating: 4.5 }] });
     render(<Hotels />);

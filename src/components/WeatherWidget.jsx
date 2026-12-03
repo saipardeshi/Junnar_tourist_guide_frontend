@@ -25,13 +25,13 @@ export default function WeatherWidget() {
 
   if (loading) return (
     <div style={styles.widget}>
-      <div style={{ color: "#555", fontSize: "0.85rem" }}>Loading weather...</div>
+      <div style={{ color: "#8f8f8f", fontSize: "0.85rem" }}>Loading weather...</div>
     </div>
   );
 
   if (!weather) return (
     <div style={styles.widget}>
-      <div style={{ color: "#555", fontSize: "0.82rem" }}>🌤️ Junnar, Maharashtra</div>
+      <div style={{ color: "#8f8f8f", fontSize: "0.82rem" }}>🌤️ Junnar, Maharashtra</div>
     </div>
   );
 
@@ -65,9 +65,9 @@ const styles = {
   top: { display: "flex", alignItems: "center", gap: "1rem" },
   icon: { fontSize: "2rem" },
   temp: { color: "#fff", fontWeight: "700", fontSize: "1.3rem" },
-  desc: { color: "#555", fontSize: "0.78rem", textTransform: "capitalize" },
+  desc: { color: "#8f8f8f", fontSize: "0.78rem", textTransform: "capitalize" },
   right: { marginLeft: "auto", textAlign: "right" },
   location: { color: "#ff6b00", fontSize: "0.8rem", fontWeight: "600" },
-  humidity: { color: "#555", fontSize: "0.75rem" },
+  humidity: { color: "#8f8f8f", fontSize: "0.75rem" },
   advice: { fontSize: "0.78rem", fontWeight: "600", marginTop: "0.6rem", paddingTop: "0.6rem", borderTop: "1px solid #1a1a1a" },
 };

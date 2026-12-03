@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { errorMessage } from "../utils/errors";
+import PasswordField from "../components/PasswordField";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -64,8 +65,9 @@ export default function Login() {
             />
 
             <label style={styles.label}>Password</label>
-            <input
-              type="password" required style={styles.input}
+            <PasswordField
+              autoComplete="current-password"
+              inputStyle={styles.input}
               placeholder="••••••••"
               value={form.password}
               onChange={e => setForm({ ...form, password: e.target.value })}
@@ -103,7 +105,7 @@ const styles = {
     fontFamily: "'Bebas Neue', sans-serif",
     fontSize: "5rem", color: "#ff6b00", letterSpacing: "0.1em", lineHeight: 1,
   },
-  leftSub: { color: "#666", fontSize: "0.95rem", marginBottom: "2rem" },
+  leftSub: { color: "#8f8f8f", fontSize: "0.95rem", marginBottom: "2rem" },
   leftStats: { display: "flex", flexDirection: "column", gap: "0.6rem", alignItems: "center" },
   leftStat: {
     background: "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.15)",
@@ -116,13 +118,13 @@ const styles = {
   },
   formCard: { width: "100%", maxWidth: "380px" },
   formTitle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.2rem", color: "#fff", letterSpacing: "0.05em" },
-  formSub: { color: "#555", fontSize: "0.9rem", marginBottom: "2rem", marginTop: "0.3rem" },
+  formSub: { color: "#8f8f8f", fontSize: "0.9rem", marginBottom: "2rem", marginTop: "0.3rem" },
   error: {
     background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)",
     color: "#f87171", padding: "0.75rem 1rem", borderRadius: "8px",
     marginBottom: "1.2rem", fontSize: "0.88rem",
   },
-  label: { display: "block", color: "#555", fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem", marginTop: "1.2rem" },
+  label: { display: "block", color: "#8f8f8f", fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem", marginTop: "1.2rem" },
   input: {
     width: "100%", padding: "0.8rem 1rem", background: "#111",
     border: "1px solid #2a2a2a", borderRadius: "8px",
@@ -133,6 +135,6 @@ const styles = {
     border: "none", borderRadius: "8px", color: "#fff",
     fontWeight: "700", fontSize: "1rem", cursor: "pointer", marginTop: "1.8rem",
   },
-  footer: { textAlign: "center", marginTop: "1.5rem", color: "#444", fontSize: "0.88rem" },
-  link: { color: "#ff6b00", fontWeight: "600" },
+  footer: { textAlign: "center", marginTop: "1.5rem", color: "#858585", fontSize: "0.88rem" },
+  link: { color: "#ff6b00", fontWeight: "600", display: "inline-block", padding: "7px 2px" },
 };

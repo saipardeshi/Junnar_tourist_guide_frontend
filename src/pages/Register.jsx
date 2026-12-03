@@ -2,13 +2,13 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { errorMessage } from "../utils/errors";
+import PasswordField from "../components/PasswordField";
 
 export default function Register() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
-  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -90,33 +90,14 @@ export default function Register() {
 
             <label style={styles.label}>Password</label>
 
-            <div style={{ position: "relative" }}>
-              <input
-                type={showPassword ? "text" : "password"}
-                required
-                minLength={6}
-                style={{ ...styles.input, paddingRight: "2.5rem" }}
-                placeholder="Min 6 characters"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                style={{
-                  position: "absolute",
-                  right: "0.75rem",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: "1.1rem",
-                }}
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-            </div>
+            <PasswordField
+              minLength={6}
+              autoComplete="new-password"
+              inputStyle={styles.input}
+              placeholder="Min 6 characters"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+            />
 
             <button type="submit" style={styles.btn} disabled={loading}>
               {loading ? "Creating account..." : "Create Account →"}
@@ -169,7 +150,7 @@ const styles = {
     color: "#ff6b00",
     letterSpacing: "0.1em",
   },
-  leftSub: { color: "#555", fontSize: "0.95rem", marginBottom: "2.5rem" },
+  leftSub: { color: "#8f8f8f", fontSize: "0.95rem", marginBottom: "2.5rem" },
   perks: {
     display: "flex",
     flexDirection: "column",
@@ -202,7 +183,7 @@ const styles = {
     letterSpacing: "0.05em",
   },
   formSub: {
-    color: "#555",
+    color: "#8f8f8f",
     fontSize: "0.88rem",
     marginBottom: "2rem",
     marginTop: "0.3rem",
@@ -218,7 +199,7 @@ const styles = {
   },
   label: {
     display: "block",
-    color: "#555",
+    color: "#8f8f8f",
     fontSize: "0.78rem",
     textTransform: "uppercase",
     letterSpacing: "0.08em",
@@ -250,8 +231,8 @@ const styles = {
   footer: {
     textAlign: "center",
     marginTop: "1.5rem",
-    color: "#444",
+    color: "#858585",
     fontSize: "0.88rem",
   },
-  link: { color: "#ff6b00", fontWeight: "600" },
+  link: { color: "#ff6b00", fontWeight: "600", display: "inline-block", padding: "7px 2px" },
 };

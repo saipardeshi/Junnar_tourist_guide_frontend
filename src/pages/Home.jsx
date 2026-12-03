@@ -15,14 +15,14 @@ export default function Home() {
   .ft-brand-name span { color: #E8520A; }
   .ft-brand-sub { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 6px; line-height: 1.7; max-width: 240px; }
   .ft-col-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #E8520A; margin-bottom: 16px; font-weight: 600; }
-  .ft-links { display: flex; flex-direction: column; gap: 10px; }
-  .ft-link { font-size: 13px; color: rgba(255,255,255,0.4); cursor: pointer; transition: color 0.2s; text-decoration: none; }
+  .ft-links { display: flex; flex-direction: column; gap: 2px; }
+  .ft-link { display: inline-block; padding: 8px 0; font-size: 13px; color: rgba(255,255,255,0.6); cursor: pointer; transition: color 0.2s; text-decoration: none; }
   .ft-link:hover { color: #fff; }
   .ft-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   .ft-copy { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 1px; }
   .ft-copy span { color: #E8520A; }
   .ft-bottom-links { display: flex; gap: 20px; }
-  .ft-bottom-link { font-size: 11px; color: rgba(255,255,255,0.2); cursor: pointer; transition: color 0.2s; }
+  .ft-bottom-link { display: inline-block; padding: 9px 0; font-size: 12px; color: rgba(255,255,255,0.55); cursor: pointer; transition: color 0.2s; }
   .ft-bottom-link:hover { color: rgba(255,255,255,0.5); }
   @media (max-width: 900px) { .ft-grid { grid-template-columns: 1fr 1fr; } .ft-body { padding: 40px 40px 24px; } }
   @media (max-width: 640px) { .ft-grid { grid-template-columns: 1fr; gap: 28px; } .ft-body { padding: 32px 18px 20px; } .ft-bottom { flex-direction: column; align-items: flex-start; } }

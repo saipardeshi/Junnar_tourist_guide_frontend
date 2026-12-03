@@ -63,10 +63,10 @@ const S = {
   header:  { textAlign: "center", marginBottom: "2.5rem" },
   tag:     { fontSize: "10px", letterSpacing: "4px", color: "#ff6b00", textTransform: "uppercase", marginBottom: "8px", fontWeight: 700 },
   title:   { fontFamily: "'Bebas Neue',sans-serif", fontSize: "clamp(2.2rem,7vw,3rem)", letterSpacing: "0.05em", margin: 0 },
-  sub:     { color: "#444", marginTop: "0.5rem", fontSize: "0.82rem" },
+  sub:     { color: "#858585", marginTop: "0.5rem", fontSize: "0.82rem" },
   card:    { background: "#111", border: "1px solid #1e1e1e", borderRadius: 16, padding: "clamp(1.5rem,4vw,2.5rem)", marginBottom: "2rem" },
   section: { marginBottom: "1.8rem", paddingBottom: "1.8rem", borderBottom: "1px solid #1a1a1a" },
   sectionTitle: { color: "#ff6b00", fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.8rem", fontWeight: 700 },
   body:    { color: "#888", fontSize: "0.92rem", lineHeight: 1.8 },
-  footer:  { color: "#444", textAlign: "center", fontSize: "0.85rem" },
+  footer:  { color: "#858585", textAlign: "center", fontSize: "0.85rem" },
 };

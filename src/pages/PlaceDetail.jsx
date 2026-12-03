@@ -346,7 +346,7 @@ const styles = {
   page: { background: "#0a0a0a", minHeight: "100vh", padding: "2rem", maxWidth: "1200px", margin: "0 auto" },
   loading: { display: "flex", alignItems: "center", justifyContent: "center", minHeight: "60vh" },
   spinner: { width: "40px", height: "40px", border: "3px solid #1e1e1e", borderTop: "3px solid #ff6b00", borderRadius: "50%" },
-  backBtn: { background: "transparent", border: "1px solid #2a2a2a", color: "#666", padding: "0.5rem 1.2rem", borderRadius: "6px", cursor: "pointer", marginBottom: "1.5rem", fontSize: "0.88rem" },
+  backBtn: { background: "transparent", border: "1px solid #2a2a2a", color: "#8f8f8f", padding: "0.5rem 1.2rem", borderRadius: "6px", cursor: "pointer", marginBottom: "1.5rem", fontSize: "0.88rem" },
 
   // Hero
   heroWrap: { borderRadius: "16px", overflow: "hidden", marginBottom: "2rem", border: "1px solid #1e1e1e" },
@@ -363,7 +363,7 @@ const styles = {
   heroTitle: { fontFamily: "'Bebas Neue',sans-serif", fontSize: "2.8rem", color: "#fff", marginTop: "0.5rem", letterSpacing: "0.05em", lineHeight: 1 },
   heroLocation: { color: "#aaa", fontSize: "0.9rem", marginTop: "0.3rem" },
   heroActions: { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "0.8rem" },
-  expandHint: { color: "#666", fontSize: "0.78rem" },
+  expandHint: { color: "#8f8f8f", fontSize: "0.78rem" },
   favBtn: { background: "rgba(0,0,0,0.5)", border: "1px solid #333", padding: "0.4rem 1rem", borderRadius: "6px", cursor: "pointer", fontSize: "0.85rem", fontWeight: "600" },
 
   // Thumbnail strip
@@ -381,11 +381,11 @@ const styles = {
   quickStats: { display: "flex", gap: "0.8rem", marginBottom: "1.5rem", flexWrap: "wrap" },
   statPill: { background: "#111", border: "1px solid #1e1e1e", borderRadius: "10px", padding: "0.8rem 1.2rem", textAlign: "center", flex: 1 },
   statVal: { color: "#ff6b00", fontWeight: "700", fontSize: "0.92rem" },
-  statLabel: { color: "#444", fontSize: "0.72rem", marginTop: "0.2rem", textTransform: "uppercase", letterSpacing: "0.06em" },
+  statLabel: { color: "#858585", fontSize: "0.72rem", marginTop: "0.2rem", textTransform: "uppercase", letterSpacing: "0.06em" },
 
   // Info
   infoHeading: { color: "#fff", fontWeight: "700", fontSize: "1rem", marginBottom: "0.3rem" },
-  infoHint: { color: "#444", fontSize: "0.78rem", marginBottom: "1rem" },
+  infoHint: { color: "#858585", fontSize: "0.78rem", marginBottom: "1rem" },
   feeGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" },
   seasonTags: { marginTop: "0.8rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" },
   seasonTag: { background: "rgba(255,107,0,0.12)", color: "#ff6b00", border: "1px solid rgba(255,107,0,0.2)", padding: "0.25rem 0.7rem", borderRadius: "20px", fontSize: "0.78rem", fontWeight: "600" },

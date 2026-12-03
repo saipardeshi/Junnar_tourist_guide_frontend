@@ -31,8 +31,10 @@ export default function Events() {
   const [filterTag, setFilterTag] = useState("All");
 
   useEffect(() => {
+    // Use the built-in calendar when the server has no events yet, not only when it fails:
+    // an empty list used to leave the page saying "No events found" even under "All".
     getEvents()
-      .then(res => setEvents(res.data))
+      .then(res => setEvents(Array.isArray(res.data) && res.data.length > 0 ? res.data : FALLBACK_EVENTS))
       .catch(() => setEvents(FALLBACK_EVENTS))
       .finally(() => setLoading(false));
   }, []);
@@ -75,7 +77,7 @@ export default function Events() {
             style={{
               ...styles.legendItem,
               borderColor: filterTag === tag ? (TAG_COLORS[tag] || "#ff6b00") : "#2a2a2a",
-              color:       filterTag === tag ? (TAG_COLORS[tag] || "#ff6b00") : "#555",
+              color:       filterTag === tag ? (TAG_COLORS[tag] || "#ff6b00") : "#8f8f8f",
               background:  filterTag === tag ? `${TAG_COLORS[tag] || "#ff6b00"}18`  : "transparent",
               cursor: "pointer",
             }}
@@ -149,10 +151,10 @@ const styles = {
   page:       { background: "#0a0a0a", minHeight: "100vh", padding: "clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem)", maxWidth: "1000px", margin: "0 auto" },
   header:     { textAlign: "center", marginBottom: "2rem" },
   title:      { fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2.2rem, 7vw, 3.5rem)", letterSpacing: "0.05em" },
-  subtitle:   { color: "#555", marginTop: "0.5rem" },
+  subtitle:   { color: "#8f8f8f", marginTop: "0.5rem" },
   legend:     { display: "flex", flexWrap: "wrap", gap: "0.5rem", justifyContent: "center", marginBottom: "3rem" },
-  legendItem: { padding: "0.3rem 0.9rem", borderRadius: "20px", border: "1px solid", fontSize: "0.8rem", fontWeight: "600", transition: "all 0.2s" },
-  empty:      { textAlign: "center", color: "#555", padding: "5rem 0" },
+  legendItem: { padding: "0.3rem 0.9rem", minHeight: "36px", borderRadius: "20px", border: "1px solid", fontSize: "0.8rem", fontWeight: "600", transition: "all 0.2s", cursor: "pointer" },
+  empty:      { textAlign: "center", color: "#8f8f8f", padding: "5rem 0" },
   timeline:   { display: "flex", flexDirection: "column", gap: "2.5rem" },
   monthGroup: {},
   monthLabel: { fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.4rem", color: "#ff6b00", letterSpacing: "0.1em", borderBottom: "1px solid #1e1e1e", paddingBottom: "0.5rem", marginBottom: "1rem" },
@@ -168,5 +170,5 @@ const styles = {
   eventDesc:  { color: "#777", fontSize: "0.88rem", lineHeight: "1.6" },
   note:       { display: "flex", gap: "1rem", alignItems: "flex-start", background: "#111", border: "1px solid #1e1e1e", borderRadius: "10px", padding: "1.2rem", marginTop: "2rem" },
   noteIcon:   { fontSize: "1.2rem" },
-  noteText:   { color: "#666", fontSize: "0.88rem", lineHeight: "1.6" },
+  noteText:   { color: "#8f8f8f", fontSize: "0.88rem", lineHeight: "1.6" },
 };

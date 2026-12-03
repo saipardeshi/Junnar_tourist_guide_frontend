@@ -114,6 +114,7 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
   const [hovered, setHovered]   = useState(false);
   const [imgIdx, setImgIdx]     = useState(0);
   const [photoFailed, setPhotoFailed] = useState(false);   // Google photo didn't load
+  const [showAllAmenities, setShowAllAmenities] = useState(false);
   const badgeColor = TYPE_COLORS[hotel.type] || TYPE_COLORS["Hotel"];
   const meals = hotel.meals || {};
   // We only publish details we could confirm, so any of these may be missing for a hotel.
@@ -217,13 +218,18 @@ function HotelCard({ hotel, isExpanded, onToggle, mealTab, onMealTab }) {
         {/* Amenities */}
         {hotel.amenities && hotel.amenities.length > 0 && (
           <div style={s.amenities}>
-            {hotel.amenities.slice(0, 4).map(a => (
+            {(showAllAmenities ? hotel.amenities : hotel.amenities.slice(0, 4)).map(a => (
               <span key={a} style={s.amenityTag}>✓ {a}</span>
             ))}
             {hotel.amenities.length > 4 && (
-              <span style={{ ...s.amenityTag, color: "#E8520A", borderColor: "rgba(232,82,10,0.3)" }}>
-                +{hotel.amenities.length - 4} more
-              </span>
+              <button
+                type="button"
+                onClick={() => setShowAllAmenities(v => !v)}
+                aria-expanded={showAllAmenities}
+                style={{ ...s.amenityTag, ...s.moreBtn }}
+              >
+                {showAllAmenities ? "Show less" : `+${hotel.amenities.length - 4} more`}
+              </button>
             )}
           </div>
         )}
@@ -368,7 +374,7 @@ const s = {
   header:     { textAlign: "center", marginBottom: "2.5rem" },
   headerTag:  { fontSize: "10px", letterSpacing: "4px", color: "#E8520A", textTransform: "uppercase", marginBottom: "10px" },
   title:      { fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2.5rem, 6vw, 4rem)", letterSpacing: "0.05em", color: "#fff", margin: 0 },
-  subtitle:   { color: "#555", marginTop: "0.5rem", fontSize: "0.9rem" },
+  subtitle:   { color: "#8f8f8f", marginTop: "0.5rem", fontSize: "0.9rem" },
 
   filters:    { display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center", marginBottom: "2.5rem" },
   filterBtn:  { display: "flex", alignItems: "center", gap: "6px", padding: "0.45rem 1.1rem", borderRadius: "20px", border: "1px solid #2a2a2a", background: "#111", color: "#888", fontSize: "0.85rem", cursor: "pointer", transition: "all 0.2s" },
@@ -376,7 +382,7 @@ const s = {
 
   skeletonGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", gap: "1.2rem" },
   skeleton:   { height: "460px", background: "#111", borderRadius: "16px", border: "1px solid #1e1e1e" },
-  empty:      { textAlign: "center", color: "#555", padding: "5rem 0", fontSize: "1.1rem" },
+  empty:      { textAlign: "center", color: "#8f8f8f", padding: "5rem 0", fontSize: "1.1rem" },
   retryBtn:   { marginTop: "1rem", padding: "0.55rem 1.4rem", borderRadius: "20px", border: "1px solid #E8520A", background: "rgba(232,82,10,0.12)", color: "#E8520A", fontSize: "0.85rem", cursor: "pointer" },
   grid:       { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", gap: "1.2rem" },
 
@@ -392,24 +398,25 @@ const s = {
   statusOpen:  { background: "rgba(16,185,129,0.12)", color: "#10b981", border: "1px solid rgba(16,185,129,0.25)" },
   statusClosed:{ background: "rgba(239,68,68,0.1)", color: "#f87171", border: "1px solid rgba(239,68,68,0.3)" },
   hoursList:   { listStyle: "none", padding: 0, margin: 0, color: "#888", fontSize: "0.8rem", lineHeight: "1.8" },
-  googleCredit:{ color: "#555", fontSize: "0.68rem", marginTop: "0.8rem", textAlign: "right" },
+  googleCredit:{ color: "#8f8f8f", fontSize: "0.68rem", marginTop: "0.8rem", textAlign: "right" },
+  moreBtn:     { color: "#E8520A", borderColor: "rgba(232,82,10,0.3)", background: "none", cursor: "pointer", font: "inherit", fontSize: "0.72rem", minHeight: "32px", padding: "0 10px" },
   imgArrow:   { position: "absolute", top: "50%", transform: "translateY(-50%)", background: "rgba(0,0,0,0.55)", border: "none", color: "#fff", width: "30px", height: "30px", borderRadius: "50%", fontSize: "16px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 },
   badge:      { position: "absolute", top: "10px", left: "10px", padding: "0.2rem 0.7rem", borderRadius: "4px", fontSize: "0.7rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.06em" },
   ratingBadge:{ position: "absolute", top: "10px", right: "10px", background: "rgba(0,0,0,0.75)", color: "#fff", padding: "0.25rem 0.7rem", borderRadius: "6px", fontSize: "0.78rem", fontWeight: "700", display: "flex", alignItems: "center", gap: "4px", backdropFilter: "blur(4px)", border: "1px solid rgba(255,255,255,0.08)" },
 
   body:       { padding: "1.2rem" },
   name:       { color: "#fff", fontSize: "1.1rem", fontWeight: "700", marginBottom: "0.3rem" },
-  address:    { color: "#555", fontSize: "0.8rem", marginBottom: "0.8rem" },
+  address:    { color: "#8f8f8f", fontSize: "0.8rem", marginBottom: "0.8rem" },
   priceRow:   { marginBottom: "0.8rem" },
   price:      { color: "#E8520A", fontWeight: "700", fontSize: "0.9rem" },
 
   amenities:  { display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "0.9rem" },
-  amenityTag: { fontSize: "0.72rem", color: "#666", border: "1px solid #2a2a2a", borderRadius: "4px", padding: "2px 8px" },
+  amenityTag: { fontSize: "0.72rem", color: "#8f8f8f", border: "1px solid #2a2a2a", borderRadius: "4px", padding: "2px 8px" },
 
   mealPills:  { display: "flex", gap: "6px", marginBottom: "1rem", flexWrap: "wrap" },
   mealPill:   { fontSize: "0.72rem", padding: "3px 10px", borderRadius: "20px", fontWeight: "600" },
   mealPillOn: { background: "rgba(16,185,129,0.12)", color: "#10b981", border: "1px solid rgba(16,185,129,0.25)" },
-  mealPillOff:{ background: "rgba(255,255,255,0.03)", color: "#333", border: "1px solid #1e1e1e" },
+  mealPillOff:{ background: "rgba(255,255,255,0.03)", color: "#858585", border: "1px solid #1e1e1e" },
 
   expandBtn:  { width: "100%", padding: "0.65rem", background: "transparent", border: "1px solid #2a2a2a", borderRadius: "8px", color: "#888", fontSize: "0.85rem", cursor: "pointer", transition: "all 0.2s", textAlign: "center" },
 
@@ -421,14 +428,14 @@ const s = {
   roomCard:   { background: "#161616", border: "1px solid #2a2a2a", borderRadius: "10px", padding: "0.75rem" },
   roomName:   { color: "#ccc", fontSize: "0.82rem", fontWeight: "600", marginBottom: "4px" },
   roomPrice:  { color: "#E8520A", fontSize: "0.85rem", fontWeight: "700", marginBottom: "4px" },
-  roomCapacity:{ color: "#555", fontSize: "0.75rem", marginBottom: "6px" },
+  roomCapacity:{ color: "#8f8f8f", fontSize: "0.75rem", marginBottom: "6px" },
   roomFeatures:{ display: "flex", flexWrap: "wrap", gap: "4px" },
-  roomFeature:{ fontSize: "0.68rem", color: "#555", background: "#1e1e1e", padding: "2px 6px", borderRadius: "4px" },
+  roomFeature:{ fontSize: "0.68rem", color: "#8f8f8f", background: "#1e1e1e", padding: "2px 6px", borderRadius: "4px" },
 
   mealMeta:   { display: "flex", gap: "1rem", flexWrap: "wrap", marginBottom: "0.75rem" },
-  mealMetaItem:{ fontSize: "0.8rem", color: "#666" },
+  mealMetaItem:{ fontSize: "0.8rem", color: "#8f8f8f" },
   mealTabs:   { display: "flex", gap: "6px", marginBottom: "0.75rem" },
-  mealTab:    { padding: "0.35rem 0.9rem", border: "1px solid #2a2a2a", borderRadius: "20px", background: "transparent", color: "#666", fontSize: "0.78rem", cursor: "pointer", transition: "all 0.2s" },
+  mealTab:    { padding: "0.35rem 0.9rem", border: "1px solid #2a2a2a", borderRadius: "20px", background: "transparent", color: "#8f8f8f", fontSize: "0.78rem", cursor: "pointer", transition: "all 0.2s" },
   mealTabActive:{ border: "1px solid #E8520A", background: "rgba(232,82,10,0.1)", color: "#E8520A" },
   mealContent:{ background: "#161616", border: "1px solid #2a2a2a", borderRadius: "10px", padding: "0.85rem 1rem", color: "#888", fontSize: "0.84rem", lineHeight: "1.7" },
 

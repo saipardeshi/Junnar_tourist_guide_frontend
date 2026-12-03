@@ -62,7 +62,7 @@ function StepDot({ n, active, done }) {
       fontWeight: 700, fontSize: "0.85rem", flexShrink: 0,
       background: done ? "#ff6b00" : active ? "rgba(255,107,0,0.2)" : "#111",
       border: `2px solid ${done || active ? "#ff6b00" : "#2a2a2a"}`,
-      color: done ? "#fff" : active ? "#ff6b00" : "#444",
+      color: done ? "#fff" : active ? "#ff6b00" : "#858585",
       transition: "all 0.3s",
     }}>
       {done ? "✓" : n}
@@ -150,7 +150,7 @@ export default function AiPlanner() {
           ].map(({ n, label }, i) => (
             <div key={n} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <StepDot n={n} active={step === n} done={step > n} />
-              <span style={{ color: step >= n ? "#ccc" : "#444", fontSize: "0.82rem", whiteSpace: "nowrap" }}>{label}</span>
+              <span style={{ color: step >= n ? "#ccc" : "#858585", fontSize: "0.82rem", whiteSpace: "nowrap" }}>{label}</span>
               {i < 2 && <div style={{ flex: 1, height: 1, background: step > n ? "#ff6b00" : "#2a2a2a", minWidth: 24 }} />}
             </div>
           ))}
@@ -174,7 +174,7 @@ export default function AiPlanner() {
               >
                 <div style={{ fontSize: "2.2rem", marginBottom: "0.5rem" }}>{ts.icon}</div>
                 <div style={{ color: style === ts.id ? "#ff6b00" : "#ccc", fontWeight: 600, fontSize: "0.9rem" }}>{ts.label}</div>
-                <div style={{ color: "#555", fontSize: "0.75rem", marginTop: "0.3rem" }}>{ts.desc}</div>
+                <div style={{ color: "#8f8f8f", fontSize: "0.75rem", marginTop: "0.3rem" }}>{ts.desc}</div>
               </button>
             ))}
           </div>
@@ -196,7 +196,7 @@ export default function AiPlanner() {
               <button style={S.countBtn} onClick={() => setDays(d => Math.max(1, d - 1))}>−</button>
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: "5rem", color: "#ff6b00", lineHeight: 1 }}>{days}</div>
-                <div style={{ color: "#555", fontSize: "0.88rem", marginTop: "0.3rem" }}>Day{days > 1 ? "s" : ""}</div>
+                <div style={{ color: "#8f8f8f", fontSize: "0.88rem", marginTop: "0.3rem" }}>Day{days > 1 ? "s" : ""}</div>
               </div>
               <button style={S.countBtn} onClick={() => setDays(d => Math.min(7, d + 1))}>+</button>
             </div>
@@ -231,7 +231,7 @@ export default function AiPlanner() {
             )}
           </div>
           {loading ? (
-            <div style={{ color: "#555", textAlign: "center", padding: "2rem" }}>Loading places...</div>
+            <div style={{ color: "#8f8f8f", textAlign: "center", padding: "2rem" }}>Loading places...</div>
           ) : fetchError ? (
             <div style={{ color: "#ef4444", textAlign: "center", padding: "2rem", fontSize: "0.9rem" }}>
               ⚠️ Could not load places. Please check your connection and try again.
@@ -244,7 +244,7 @@ export default function AiPlanner() {
                 return (
                   <button key={place.id} onClick={() => togglePlace(place.id)}
                     style={{ ...S.placeChip, ...(isSelected ? S.placeChipActive : {}), ...(isPref && !isSelected ? { borderColor: "rgba(255,107,0,0.25)" } : {}) }}>
-                    <span style={{ color: isSelected ? "#ff6b00" : isPref ? "#a87050" : "#666", fontWeight: 600, fontSize: "0.85rem" }}>
+                    <span style={{ color: isSelected ? "#ff6b00" : isPref ? "#a87050" : "#8f8f8f", fontWeight: 600, fontSize: "0.85rem" }}>
                       {place.name}
                     </span>
                     <span style={{ fontSize: "0.68rem", color: isSelected ? "rgba(255,107,0,0.7)" : "#444" }}>
@@ -281,7 +281,7 @@ export default function AiPlanner() {
               <h2 style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: "2.2rem", letterSpacing: "0.05em", color: "#fff" }}>
                 {days}-DAY JUNNAR ADVENTURE
               </h2>
-              <p style={{ color: "#555", fontSize: "0.88rem", marginTop: "0.3rem" }}>
+              <p style={{ color: "#8f8f8f", fontSize: "0.88rem", marginTop: "0.3rem" }}>
                 {TRAVEL_STYLES.find(t => t.id === style)?.icon} {TRAVEL_STYLES.find(t => t.id === style)?.label} · {itinerary.reduce((s, d) => s + d.visits.length, 0)} places to visit
               </p>
             </div>
@@ -299,7 +299,7 @@ export default function AiPlanner() {
                 <div style={{ background: "#ff6b00", color: "#fff", fontFamily: "'Bebas Neue',sans-serif", fontSize: "1.1rem", padding: "0.2rem 0.8rem", borderRadius: "6px", letterSpacing: "0.05em" }}>
                   DAY {day.day}
                 </div>
-                <div style={{ color: "#444", fontSize: "0.8rem" }}>
+                <div style={{ color: "#858585", fontSize: "0.8rem" }}>
                   {day.visits.length} {day.visits.length === 1 ? "place" : "places"} planned
                 </div>
               </div>
@@ -309,34 +309,34 @@ export default function AiPlanner() {
                   <div style={{ flexShrink: 0, textAlign: "center", minWidth: 70 }}>
                     <div style={{ fontSize: "1.4rem" }}>{slot.icon}</div>
                     <div style={{ color: "#ff6b00", fontSize: "0.72rem", fontWeight: 600, marginTop: "0.2rem" }}>{slot.slot}</div>
-                    <div style={{ color: "#444", fontSize: "0.65rem" }}>{slot.time}</div>
+                    <div style={{ color: "#858585", fontSize: "0.65rem" }}>{slot.time}</div>
                   </div>
                   <div style={{ flex: 1, borderLeft: "1px solid #2a2a2a", paddingLeft: "1rem" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.3rem" }}>
                       <span style={{ color: "#fff", fontWeight: 700, fontSize: "0.95rem" }}>{place.name}</span>
                       <span style={{ background: "rgba(255,107,0,0.1)", color: "#ff6b00", fontSize: "0.65rem", padding: "1px 6px", borderRadius: 3, fontWeight: 700 }}>{place.category}</span>
                     </div>
-                    <p style={{ color: "#666", fontSize: "0.82rem", lineHeight: 1.5, marginBottom: "0.5rem" }}>
+                    <p style={{ color: "#8f8f8f", fontSize: "0.82rem", lineHeight: 1.5, marginBottom: "0.5rem" }}>
                       {place.description?.slice(0, 90)}{place.description?.length > 90 ? "..." : ""}
                     </p>
                     {TIPS_PER_CATEGORY[place.category] && (
                       <div style={{ display: "flex", gap: "0.4rem", alignItems: "flex-start" }}>
                         <span style={{ fontSize: "0.75rem" }}>💡</span>
-                        <span style={{ color: "#555", fontSize: "0.75rem" }}>{TIPS_PER_CATEGORY[place.category]}</span>
+                        <span style={{ color: "#8f8f8f", fontSize: "0.75rem" }}>{TIPS_PER_CATEGORY[place.category]}</span>
                       </div>
                     )}
                     <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem" }}>
                       {place.entryFee && (
-                        <span style={{ color: "#444", fontSize: "0.72rem" }}>
+                        <span style={{ color: "#858585", fontSize: "0.72rem" }}>
                           🎟 {place.entryFee === "Free" || place.entryFee === "0" ? "Free Entry" : place.entryFee}
                         </span>
                       )}
-                      {place.rating && <span style={{ color: "#444", fontSize: "0.72rem" }}>⭐ {place.rating}</span>}
+                      {place.rating && <span style={{ color: "#858585", fontSize: "0.72rem" }}>⭐ {place.rating}</span>}
                     </div>
                   </div>
                   <button
                     onClick={() => navigate(`/places/${place.id}`)}
-                    style={{ flexShrink: 0, background: "none", border: "1px solid #2a2a2a", color: "#555", padding: "0.4rem 0.7rem", borderRadius: 6, cursor: "pointer", fontSize: "0.75rem", whiteSpace: "nowrap", alignSelf: "flex-start" }}>
+                    style={{ flexShrink: 0, background: "none", border: "1px solid #2a2a2a", color: "#8f8f8f", padding: "0.4rem 0.7rem", borderRadius: 6, cursor: "pointer", fontSize: "0.75rem", whiteSpace: "nowrap", alignSelf: "flex-start" }}>
                     View →
                   </button>
                 </div>
@@ -358,7 +358,7 @@ export default function AiPlanner() {
                 "Best months: October to February",
                 "Nearest railhead: Pune Junction (90 km)",
               ].map((tip, i) => (
-                <div key={i} style={{ display: "flex", gap: "0.6rem", color: "#666", fontSize: "0.82rem" }}>
+                <div key={i} style={{ display: "flex", gap: "0.6rem", color: "#8f8f8f", fontSize: "0.82rem" }}>
                   <span>✓</span><span>{tip}</span>
                 </div>
               ))}
@@ -375,17 +375,17 @@ const S = {
   header:  { textAlign: "center", marginBottom: "2.5rem" },
   tag:     { fontSize: "10px", letterSpacing: "4px", color: "#ff6b00", textTransform: "uppercase", marginBottom: "8px", fontWeight: 700 },
   title:   { fontFamily: "'Bebas Neue',sans-serif", fontSize: "clamp(2.2rem,7vw,3.5rem)", letterSpacing: "0.05em", margin: 0 },
-  sub:     { color: "#555", marginTop: "0.5rem", fontSize: "0.9rem" },
+  sub:     { color: "#8f8f8f", marginTop: "0.5rem", fontSize: "0.9rem" },
 
   stepBar:  { display: "flex", alignItems: "center", gap: "0.5rem", justifyContent: "center", marginBottom: "2rem", flexWrap: "wrap" },
   stepTitle:{ color: "#fff", fontFamily: "'Bebas Neue',sans-serif", fontSize: "1.8rem", letterSpacing: "0.04em", marginBottom: "0.4rem" },
-  stepHint: { color: "#555", fontSize: "0.85rem" },
+  stepHint: { color: "#8f8f8f", fontSize: "0.85rem" },
 
   styleCard: { background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 12, padding: "1.5rem 1rem", cursor: "pointer", textAlign: "center", transition: "all 0.25s", display: "flex", flexDirection: "column", alignItems: "center" },
   styleCardActive: { background: "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.5)" },
 
   countBtn:  { width: 48, height: 48, borderRadius: "50%", background: "#111", border: "1px solid #2a2a2a", color: "#888", fontSize: "1.5rem", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s" },
-  quickDay:  { padding: "0.4rem 0.9rem", background: "#111", border: "1px solid #2a2a2a", borderRadius: 6, color: "#666", cursor: "pointer", fontSize: "0.85rem", transition: "all 0.2s" },
+  quickDay:  { padding: "0.4rem 0.9rem", background: "#111", border: "1px solid #2a2a2a", borderRadius: 6, color: "#8f8f8f", cursor: "pointer", fontSize: "0.85rem", transition: "all 0.2s" },
   quickDayActive: { border: "1px solid #ff6b00", background: "rgba(255,107,0,0.1)", color: "#ff6b00" },
 
   placeChip: { display: "flex", flexDirection: "column", gap: "0.25rem", textAlign: "left", padding: "0.8rem", background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 10, cursor: "pointer", transition: "all 0.2s" },
@@ -393,7 +393,7 @@ const S = {
 
   btnRow:   { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "2rem", gap: "0.8rem", flexWrap: "wrap" },
   primaryBtn:   { background: "linear-gradient(135deg,#ff6b00,#ff8533)", color: "#fff", border: "none", padding: "0.85rem 2rem", borderRadius: 8, fontWeight: 700, fontSize: "0.95rem", cursor: "pointer", transition: "all 0.2s" },
-  secondaryBtn: { background: "transparent", color: "#666", border: "1px solid #2a2a2a", padding: "0.85rem 1.5rem", borderRadius: 8, cursor: "pointer", fontSize: "0.9rem" },
+  secondaryBtn: { background: "transparent", color: "#8f8f8f", border: "1px solid #2a2a2a", padding: "0.85rem 1.5rem", borderRadius: 8, cursor: "pointer", fontSize: "0.9rem" },
 
   resultBanner: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem", background: "#111", border: "1px solid #1e1e1e", borderRadius: 16, padding: "1.8rem 2rem", marginBottom: "1.5rem" },
 };

@@ -41,7 +41,7 @@ const EXPERIENCES = [
     description:
       "A certified historian-guide walks you through the birthplace of Chhatrapati Shivaji Maharaj. Explore the Shivai temple, Ambarai gate, deep rock cisterns, and hidden passages of this remarkable fort overlooking Junnar valley.",
     highlights: ["Heritage expert guide", "Historical storytelling", "Fort architecture", "360° valley views"],
-    image: "https://images.unsplash.com/photo-1599408093570-ea7c0cf4bf46?w=800&q=80",
+    image: "/img/Shivneri_1.jpg",   // the Unsplash photo used before was deleted (404)
     badge: "Expert Guide",
     badgeColor: "#9b59b6",
     tags: ["Heritage", "History", "Walk"],
@@ -195,7 +195,7 @@ const EXPERIENCES = [
     description:
       "Visit a working dairy farm on the outskirts of Narayangaon. Learn how to milk a cow, churn butter the traditional way, and make fresh paneer and shrikhand from scratch. Take home your own homemade ghee as a souvenir.",
     highlights: ["Cow milking experience", "Traditional butter churning", "Fresh paneer making", "Take-home ghee"],
-    image: "https://images.unsplash.com/photo-1518569656558-1f25e69d2d2d?w=800&q=80",
+    image: "",   // the Unsplash photo used before was deleted (404); add a real farm photo here
     badge: "Family Friendly",
     badgeColor: "#27ae60",
     tags: ["Dairy", "Farm", "Family"],
@@ -274,7 +274,7 @@ function EnquiryModal({ exp, onClose }) {
           <div style={{ textAlign: "center", padding: "1rem 0" }}>
             <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>✅</div>
             <h3 style={{ color: "#fff", fontSize: "1.2rem", marginBottom: "0.5rem" }}>Enquiry Sent!</h3>
-            <p style={{ color: "#555", fontSize: "0.9rem" }}>Redirecting you to WhatsApp…</p>
+            <p style={{ color: "#8f8f8f", fontSize: "0.9rem" }}>Redirecting you to WhatsApp…</p>
           </div>
         ) : (
           <>
@@ -291,11 +291,11 @@ function EnquiryModal({ exp, onClose }) {
                 <h3 style={{ color: "#fff", fontSize: "1rem", fontWeight: 700, lineHeight: 1.3, marginBottom: "0.2rem" }}>
                   {exp.title}
                 </h3>
-                <div style={{ color: "#555", fontSize: "0.8rem" }}>
+                <div style={{ color: "#8f8f8f", fontSize: "0.8rem" }}>
                   Guide: {exp.guide} · {exp.guideExp}
                 </div>
               </div>
-              <button onClick={onClose} style={{ background: "none", border: "none", color: "#444", cursor: "pointer", fontSize: "1.1rem", padding: 0, flexShrink: 0 }}>✕</button>
+              <button onClick={onClose} style={{ background: "none", border: "none", color: "#858585", cursor: "pointer", fontSize: "1.1rem", padding: 0, flexShrink: 0 }}>✕</button>
             </div>
 
             {/* Price reminder */}
@@ -305,12 +305,12 @@ function EnquiryModal({ exp, onClose }) {
               display: "flex", justifyContent: "space-between", alignItems: "center",
             }}>
               <span style={{ color: "#888", fontSize: "0.82rem" }}>{exp.duration} · {exp.groupSize}</span>
-              <span style={{ color: "#ff6b00", fontWeight: 700, fontSize: "1rem" }}>{exp.price} <span style={{ fontSize: "0.75rem", fontWeight: 400, color: "#666" }}>{exp.priceNote}</span></span>
+              <span style={{ color: "#ff6b00", fontWeight: 700, fontSize: "1rem" }}>{exp.price} <span style={{ fontSize: "0.75rem", fontWeight: 400, color: "#8f8f8f" }}>{exp.priceNote}</span></span>
             </div>
 
             {/* Form */}
             <div style={{ marginBottom: "0.9rem" }}>
-              <label style={{ display: "block", color: "#555", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>
+              <label style={{ display: "block", color: "#8f8f8f", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>
                 Your Name *
               </label>
               <input
@@ -327,7 +327,7 @@ function EnquiryModal({ exp, onClose }) {
               />
             </div>
             <div style={{ marginBottom: "1.5rem" }}>
-              <label style={{ display: "block", color: "#555", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>
+              <label style={{ display: "block", color: "#8f8f8f", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>
                 Your Phone (optional)
               </label>
               <input
@@ -353,7 +353,7 @@ function EnquiryModal({ exp, onClose }) {
                 width: "100%", padding: "0.9rem", marginBottom: "0.6rem",
                 background: name.trim() ? "linear-gradient(135deg,#25d366,#128c5e)" : "#1a1a1a",
                 border: "none", borderRadius: "10px",
-                color: name.trim() ? "#fff" : "#333", fontWeight: 700, fontSize: "0.95rem",
+                color: name.trim() ? "#fff" : "#858585", fontWeight: 700, fontSize: "0.95rem",
                 cursor: name.trim() ? "pointer" : "not-allowed",
                 display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem",
                 transition: "all 0.2s",
@@ -387,12 +387,14 @@ function EnquiryModal({ exp, onClose }) {
 const metaPill = {
   fontSize: "0.7rem", padding: "0.2rem 0.65rem",
   borderRadius: "999px", border: "1px solid #2a2a2a",
-  background: "#161616", color: "#666",
+  background: "#161616", color: "#8f8f8f",
 };
 
 // ── Experience Card ───────────────────────────────────────────────────────────
 function ExperienceCard({ exp, index, onEnquire }) {
   const [hovered, setHovered] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
+  const hasImage = Boolean(exp.image) && !imgFailed;
   const catColor = CAT_COLORS[exp.category] || "#ff6b00";
   const diffColor = DIFF_COLORS[exp.difficulty] || "#888";
 
@@ -412,12 +414,20 @@ function ExperienceCard({ exp, index, onEnquire }) {
     >
       {/* Image */}
       <div style={{ position: "relative", height: "210px", overflow: "hidden", background: "#0d0d0d" }}>
-        <img
-          src={exp.image}
-          alt={exp.title}
-          style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.5s ease", transform: hovered ? "scale(1.06)" : "scale(1)" }}
-          onError={(e) => { e.target.style.display = "none"; }}
-        />
+        {hasImage ? (
+          <img
+            src={exp.image}
+            alt={exp.title}
+            style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.5s ease", transform: hovered ? "scale(1.06)" : "scale(1)" }}
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          // No photo (or it failed to load): a placeholder instead of an empty black box
+          <div role="img" aria-label={`${exp.title} (no photo yet)`} style={{
+            width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
+            fontSize: "3rem", background: "linear-gradient(135deg,#1a1a1a,#0d0d0d)",
+          }}>🏔️</div>
+        )}
         <div style={{
           position: "absolute", inset: 0,
           background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%, transparent 100%)",
@@ -465,7 +475,7 @@ function ExperienceCard({ exp, index, onEnquire }) {
           <span style={{ ...metaPill }}>👥 {exp.groupSize}</span>
         </div>
 
-        <p style={{ color: "#666", fontSize: "0.82rem", lineHeight: "1.65", marginBottom: "1rem", flex: 1 }}>
+        <p style={{ color: "#8f8f8f", fontSize: "0.82rem", lineHeight: "1.65", marginBottom: "1rem", flex: 1 }}>
           {exp.description}
         </p>
 
@@ -473,7 +483,7 @@ function ExperienceCard({ exp, index, onEnquire }) {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "1rem" }}>
           {exp.highlights.map(h => (
             <span key={h} style={{
-              fontSize: "0.7rem", color: "#555", background: "#161616",
+              fontSize: "0.7rem", color: "#8f8f8f", background: "#161616",
               border: "1px solid #2a2a2a", borderRadius: "4px", padding: "2px 8px",
             }}>
               ✓ {h}
@@ -496,11 +506,11 @@ function ExperienceCard({ exp, index, onEnquire }) {
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ color: "#ccc", fontSize: "0.82rem", fontWeight: 600 }}>{exp.guide}</div>
-            <div style={{ color: "#444", fontSize: "0.72rem" }}>{exp.guideExp}</div>
+            <div style={{ color: "#858585", fontSize: "0.72rem" }}>{exp.guideExp}</div>
           </div>
           <div style={{ color: "#ff6b00", fontWeight: 700, fontSize: "1.05rem", textAlign: "right", flexShrink: 0 }}>
             {exp.price}
-            <div style={{ color: "#555", fontSize: "0.68rem", fontWeight: 400 }}>{exp.priceNote}</div>
+            <div style={{ color: "#8f8f8f", fontSize: "0.68rem", fontWeight: 400 }}>{exp.priceNote}</div>
           </div>
         </div>
 
@@ -576,13 +586,13 @@ export default function Experiences() {
         <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2.5rem, 7vw, 4.5rem)", letterSpacing: "0.06em", color: "#fff", margin: "0 0 0.75rem", lineHeight: 1 }}>
           LOCAL <span style={{ color: "#ff6b00" }}>EXPERIENCES</span>
         </h1>
-        <p style={{ color: "#555", maxWidth: "520px", margin: "0 auto 2rem", fontSize: "0.9rem", lineHeight: "1.7" }}>
+        <p style={{ color: "#8f8f8f", maxWidth: "520px", margin: "0 auto 2rem", fontSize: "0.9rem", lineHeight: "1.7" }}>
           Beyond monuments — connect with Junnar's living culture. Trek with expert guides, stay in village homes, cook authentic Maharashtrian food, and photograph hidden landscapes.
         </p>
 
         {/* Search */}
         <div style={{ position: "relative", maxWidth: "380px", margin: "0 auto" }}>
-          <span style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "#444", fontSize: "1rem" }}>🔍</span>
+          <span style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "#858585", fontSize: "1rem" }}>🔍</span>
           <input
             className="exp-search"
             value={search}
@@ -606,7 +616,7 @@ export default function Experiences() {
           ].map(s => (
             <div key={s.label} style={{ textAlign: "center" }}>
               <div style={{ color: "#ff6b00", fontFamily: "'Bebas Neue', sans-serif", fontSize: "2rem", letterSpacing: "0.05em" }}>{s.val}</div>
-              <div style={{ color: "#444", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.1em" }}>{s.label}</div>
+              <div style={{ color: "#858585", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.1em" }}>{s.label}</div>
             </div>
           ))}
         </div>
@@ -628,7 +638,7 @@ export default function Experiences() {
                 padding: "0.5rem 1.1rem", borderRadius: "999px",
                 border: `1.5px solid ${isActive ? color : "#222"}`,
                 background: isActive ? `${color}1a` : "#111",
-                color: isActive ? color : "#555",
+                color: isActive ? color : "#8f8f8f",
                 fontSize: "0.82rem", fontWeight: isActive ? 700 : 400,
                 cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
               }}
@@ -642,13 +652,13 @@ export default function Experiences() {
       {/* ── Grid ── */}
       <div style={{ padding: "1.5rem 1.5rem 4rem", maxWidth: "1300px", margin: "0 auto" }}>
         {filtered.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "5rem 0", color: "#333" }}>
+          <div style={{ textAlign: "center", padding: "5rem 0", color: "#858585" }}>
             <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🔍</div>
-            <div style={{ color: "#555", fontSize: "1rem" }}>No experiences found. Try a different search.</div>
+            <div style={{ color: "#8f8f8f", fontSize: "1rem" }}>No experiences found. Try a different search.</div>
           </div>
         ) : (
           <>
-            <div style={{ color: "#333", fontSize: "0.75rem", marginBottom: "1.2rem" }}>
+            <div style={{ color: "#858585", fontSize: "0.75rem", marginBottom: "1.2rem" }}>
               {filtered.length} experience{filtered.length !== 1 ? "s" : ""} found
             </div>
             <div style={{
@@ -675,7 +685,7 @@ export default function Experiences() {
         <h2 style={{ color: "#fff", fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(1.5rem, 4vw, 2.2rem)", letterSpacing: "0.06em", marginBottom: "0.6rem" }}>
           WANT A CUSTOM EXPERIENCE?
         </h2>
-        <p style={{ color: "#555", fontSize: "0.88rem", marginBottom: "1.5rem", maxWidth: "400px", margin: "0 auto 1.5rem" }}>
+        <p style={{ color: "#8f8f8f", fontSize: "0.88rem", marginBottom: "1.5rem", maxWidth: "400px", margin: "0 auto 1.5rem" }}>
           Can't find exactly what you're looking for? Contact us to design a bespoke Junnar itinerary.
         </p>
         <a
