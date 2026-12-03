@@ -24,7 +24,7 @@ export default function Navbar() {
   const isActive = (path) => location.pathname === path;
 
   const linkStyle = (path) => ({
-    color: isActive(path) ? "#ff6b00" : "#666",
+    color: isActive(path) ? "#ff6b00" : "#8f8f8f",
     fontWeight: isActive(path) ? "600" : "400",
     fontSize: "0.88rem",
     letterSpacing: "0.02em",
@@ -113,7 +113,7 @@ export default function Navbar() {
                 <button style={styles.userBtn} onClick={() => setMenuOpen(!menuOpen)}>
                   <span style={styles.avatar}>{user.name?.[0]?.toUpperCase()}</span>
                   <span style={styles.userName}>{user.name}</span>
-                  <span style={{ color: "#555" }}>▾</span>
+                  <span style={{ color: "#8f8f8f" }}>▾</span>
                 </button>
                 {menuOpen && (
                   <div style={styles.dropdown}>
@@ -232,7 +232,7 @@ const styles = {
   outlineBtn: {
     padding: "0.4rem 1rem", borderRadius: "6px",
     border: "1px solid #2a2a2a", background: "transparent",
-    color: "#666", fontSize: "0.85rem",
+    color: "#8f8f8f", fontSize: "0.85rem",
     textDecoration: "none", whiteSpace: "nowrap",
   },
   accentBtn: {
@@ -270,7 +270,7 @@ const styles = {
   dropDivider: { height: "1px", background: "#1a1a1a" },
   dropLogout: {
     display: "block", width: "100%", padding: "0.7rem 1rem",
-    background: "none", border: "none", color: "#666",
+    background: "none", border: "none", color: "#8f8f8f",
     fontSize: "0.85rem", textAlign: "left", cursor: "pointer",
   },
   hamburger: {

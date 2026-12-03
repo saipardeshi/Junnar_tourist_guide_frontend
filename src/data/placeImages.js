@@ -156,26 +156,13 @@ export const PLACE_IMAGES = {
     "/img/chilewadi_2.jpeg",
     "/img/chilewadi_3.jpeg",
   ],
-  "Narayangad Fort": [
-    "/img/narayangad_1.jpg",
-    "/img/narayangad_2.jpg",
-  ],
-  "Giant Metrewave Radio Telescope (GMRT), Khodad": [
-    "/img/gmrt_1.jpg",
-    "/img/gmrt_2.jpg",
-  ],
-  "Manikdoh Leopard Rescue Centre": [
-    "/img/manikdoh_1.jpg",
-    "/img/manikdoh_2.jpg",
-  ],
-  "Habashi Gumbad": [
-    "/img/habashi_gumbad_1.jpg",
-    "/img/habashi_gumbad_2.jpg",
-  ],
-  "Ambe Hatvij": [
-    "/img/ambe_hatvij_1.jpg",
-    "/img/ambe_hatvij_2.jpg",
-  ],
+  // No photos yet for these five: the files they used to point to were never added, which left
+  // blank cards. Add photos to public/img and list them here (e.g. "/img/narayangad_1.jpg").
+  "Narayangad Fort": [],
+  "Giant Metrewave Radio Telescope (GMRT), Khodad": [],
+  "Manikdoh Leopard Rescue Centre": [],
+  "Habashi Gumbad": [],
+  "Ambe Hatvij": [],
 };
 
 // ── Keyword aliases ───────────────────────────────────────────────────────────

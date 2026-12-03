@@ -10,7 +10,7 @@ function StarPicker({ value, onChange }) {
         <span
           key={star}
           onClick={() => onChange(star)}
-          style={{ fontSize: "1.4rem", cursor: "pointer", color: star <= value ? "#ff6b00" : "#333" }}
+          style={{ fontSize: "1.4rem", cursor: "pointer", color: star <= value ? "#ff6b00" : "#707070" }}
         >★</span>
       ))}
     </div>
@@ -84,15 +84,15 @@ export default function ReviewSection({ placeId }) {
         </form>
       ) : (
         <div style={styles.loginPrompt}>
-          <span></span> <span style={{ color: "#555" }}>Login to write a review</span>
+          <span></span> <span style={{ color: "#8f8f8f" }}>Login to write a review</span>
         </div>
       )}
 
       {/* Review List */}
       {loading ? (
-        <p style={{ color: "#555", fontSize: "0.88rem" }}>Loading reviews...</p>
+        <p style={{ color: "#8f8f8f", fontSize: "0.88rem" }}>Loading reviews...</p>
       ) : reviews.length === 0 ? (
-        <p style={{ color: "#444", fontSize: "0.88rem" }}>No reviews yet. Be the first!</p>
+        <p style={{ color: "#858585", fontSize: "0.88rem" }}>No reviews yet. Be the first!</p>
       ) : (
         <div style={styles.reviewList}>
           {reviews.map(r => (
@@ -106,7 +106,7 @@ export default function ReviewSection({ placeId }) {
                   </div>
                 </div>
                 <div style={styles.stars}>
-                  {"★".repeat(r.rating)}<span style={{ color: "#333" }}>{"★".repeat(5 - r.rating)}</span>
+                  {"★".repeat(r.rating)}<span style={{ color: "#858585" }}>{"★".repeat(5 - r.rating)}</span>
                 </div>
               </div>
               <p style={styles.comment}>{r.comment}</p>
@@ -129,9 +129,9 @@ const styles = {
   avgRating: { display: "flex", alignItems: "center", gap: "0.3rem" },
   avgNum: { color: "#ff6b00", fontWeight: "700", fontSize: "1.2rem" },
   avgStar: { color: "#ff6b00", fontSize: "1rem" },
-  avgCount: { color: "#555", fontSize: "0.8rem" },
+  avgCount: { color: "#8f8f8f", fontSize: "0.8rem" },
   form: { background: "#0a0a0a", border: "1px solid #1e1e1e", borderRadius: "10px", padding: "1.2rem", marginBottom: "1.5rem" },
-  formLabel: { color: "#555", fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" },
+  formLabel: { color: "#8f8f8f", fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" },
   textarea: { width: "100%", marginTop: "0.8rem", padding: "0.75rem", background: "#111", border: "1px solid #2a2a2a", borderRadius: "8px", color: "#fff", fontSize: "0.9rem", resize: "vertical", boxSizing: "border-box" },
   submitBtn: { marginTop: "0.8rem", background: "#ff6b00", color: "#fff", border: "none", padding: "0.6rem 1.5rem", borderRadius: "6px", fontWeight: "700", fontSize: "0.88rem" },
   loginPrompt: { display: "flex", gap: "0.5rem", alignItems: "center", padding: "0.8rem", background: "#0a0a0a", borderRadius: "8px", marginBottom: "1.5rem", fontSize: "0.88rem" },
@@ -141,8 +141,8 @@ const styles = {
   reviewUser: { display: "flex", gap: "0.7rem", alignItems: "center" },
   avatar: { width: "32px", height: "32px", borderRadius: "50%", background: "rgba(255,107,0,0.2)", color: "#ff6b00", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: "700" },
   userName: { color: "#ccc", fontSize: "0.88rem", fontWeight: "600" },
-  reviewDate: { color: "#444", fontSize: "0.75rem" },
+  reviewDate: { color: "#858585", fontSize: "0.75rem" },
   stars: { color: "#ff6b00", fontSize: "0.9rem", letterSpacing: "0.05em" },
   comment: { color: "#888", fontSize: "0.88rem", lineHeight: "1.6" },
-  deleteBtn: { background: "none", border: "none", color: "#444", fontSize: "0.75rem", cursor: "pointer", marginTop: "0.4rem" },
+  deleteBtn: { background: "none", border: "none", color: "#858585", fontSize: "0.75rem", cursor: "pointer", marginTop: "0.4rem" },
 };

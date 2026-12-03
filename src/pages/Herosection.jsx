@@ -138,7 +138,7 @@ export default function Herosection() {
         .dj-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--org); animation: dj-blink 2s ease-in-out infinite; }
         @keyframes dj-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-        .dj-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 8vw, 110px); line-height: 0.92; letter-spacing: 0.04em; color: #fff; margin-bottom: 8px; opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s; }
+        .dj-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.92; letter-spacing: 0.04em; color: #fff; margin: 0 0 8px; opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s; }
         .dj-title.vis { opacity: 1; transform: translateY(0); }
         .dj-title-accent { display: block; color: var(--org); -webkit-text-stroke: 2px var(--org); }
         .dj-title-ghost { display: block; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.12); }
@@ -319,11 +319,12 @@ export default function Herosection() {
           <div className="dj-inner">
             {/* LEFT */}
             <div className="dj-left">
-              <div className={`dj-title${heroVisible ? " vis" : ""}`}>
+              {/* The page's main heading (h1) - Home had none, unlike every other page */}
+              <h1 className={`dj-title${heroVisible ? " vis" : ""}`}>
                 <span>DISCOVER</span>
                 <span className="dj-title-accent">JUNNAR</span>
-                <span className="dj-title-ghost">SAHYADRI</span>
-              </div>
+                <span className="dj-title-ghost" aria-hidden="true">SAHYADRI</span>
+              </h1>
               <p className={`dj-sub${heroVisible ? " vis" : ""}`}>
                 Where forts touch the sky, caves echo with history, and the Sahyadri wilderness stretches to the horizon — 100 km from Pune, a world apart.
               </p>

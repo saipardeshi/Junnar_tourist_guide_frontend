@@ -2,6 +2,14 @@ import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
+// One free tile source for both the desktop and the phone map. (CARTO's basemaps, used for the
+// phone map before, now need an API key and stamp "API KEY REQUIRED" on the tiles without one.)
+const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+const TILE_OPTIONS = {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19,
+};
+
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
@@ -221,10 +229,7 @@ export default function MapView() {
       center: [19.22, 73.78], zoom: 10, zoomControl: false,
     });
     L.control.zoom({ position: "bottomright" }).addTo(mapInstance.current);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  maxZoom: 19,
-}).addTo(mapInstance.current);
+    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(mapInstance.current);
 
     PLACES.forEach(place => {
       const color  = CATEGORIES[place.category]?.color || "#ff6b00";
@@ -313,6 +318,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         .mv-card { transition: background 0.18s, border-color 0.18s, box-shadow 0.18s; }
         .mv-card:hover { background: #161616 !important; }
         .mv-filter { transition: all 0.18s; }
+        .leaflet-touch .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
         .mv-filter:hover { opacity: 0.85; }
 
         .mv-geo-btn { transition: all 0.2s; }
@@ -374,7 +380,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             </div>
             <button
               onClick={() => setProximityAlert(null)}
-              style={{ background: "none", border: "none", color: "#555", cursor: "pointer", fontSize: "1rem", padding: "0 2px", flexShrink: 0 }}
+              style={{ background: "none", border: "none", color: "#8f8f8f", cursor: "pointer", fontSize: "1rem", padding: "0 2px", flexShrink: 0 }}
             >✕</button>
           </div>
         )}
@@ -387,7 +393,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(2rem,5vw,3.2rem)", letterSpacing: "0.06em", color: "#fff", margin: 0 }}>
             PLACES ON <span style={{ color: "#ff6b00" }}>MAP</span>
           </h1>
-          <p style={{ color: "#444", marginTop: "0.4rem", fontSize: "0.8rem" }}>
+          <p style={{ color: "#858585", marginTop: "0.4rem", fontSize: "0.8rem" }}>
             {filtered.length} of {PLACES.length} places · click to explore
           </p>
 
@@ -402,7 +408,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 padding: "0.5rem 1.1rem", borderRadius: "999px",
                 border: `1.5px solid ${geoActive ? "#4a9eff" : "#2a2a2a"}`,
                 background: geoActive ? "rgba(74,158,255,0.12)" : "#111",
-                color: geoActive ? "#4a9eff" : "#666",
+                color: geoActive ? "#4a9eff" : "#8f8f8f",
                 fontSize: "0.82rem", fontWeight: geoActive ? 700 : 400,
                 cursor: geoLoading ? "wait" : "pointer",
                 fontFamily: "'DM Sans', sans-serif",
@@ -420,7 +426,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
               )}
             </button>
             {userPos && (
-              <div style={{ fontSize: "0.75rem", color: "#444" }}>
+              <div style={{ fontSize: "0.75rem", color: "#858585" }}>
                 Proximity alerts within 1 km · sorted by distance
               </div>
             )}
@@ -439,10 +445,10 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             const count    = key === "all" ? PLACES.length : PLACES.filter(p => p.category === key).length;
             return (
               <button key={key} className="mv-filter" onClick={() => setActiveCategory(key)} style={{
-                padding: "0.4rem 0.9rem", borderRadius: "999px",
+                padding: "0.4rem 0.9rem", borderRadius: "999px", minHeight: "36px",
                 border: `1.5px solid ${isActive ? color : "#222"}`,
                 background: isActive ? `${color}22` : "#111",
-                color: isActive ? color : "#555",
+                color: isActive ? color : "#8f8f8f",
                 fontSize: "0.78rem", fontWeight: isActive ? 700 : 400,
                 cursor: "pointer", whiteSpace: "nowrap",
                 fontFamily: "'DM Sans', sans-serif",
@@ -464,7 +470,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
           {/* Cards */}
           <div className="mv-cards-col" style={{ flex: "0 0 290px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "0.5rem", border: "1px solid #1e1e1e", borderRadius: "0 16px 16px 0", background: "#0d0d0d", padding: "1rem", height: "100%" }}>
-            <div style={{ fontSize: "0.65rem", letterSpacing: "0.15em", color: "#333", fontWeight: 700, textTransform: "uppercase", paddingBottom: "0.5rem", borderBottom: "1px solid #1a1a1a", marginBottom: "0.2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ fontSize: "0.65rem", letterSpacing: "0.15em", color: "#858585", fontWeight: 700, textTransform: "uppercase", paddingBottom: "0.5rem", borderBottom: "1px solid #1a1a1a", marginBottom: "0.2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span>{filtered.length} places</span>
               {userPos && <span style={{ color: "#4a9eff", fontSize: "0.62rem" }}>📍 Sorted by distance</span>}
             </div>
@@ -482,7 +488,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             {["map", "list"].map(tab => (
               <button key={tab} onClick={() => setMobileTab(tab)} style={{
                 flex: 1, padding: "0.65rem", background: mobileTab === tab ? "#ff6b00" : "transparent",
-                border: "none", color: mobileTab === tab ? "#fff" : "#555",
+                border: "none", color: mobileTab === tab ? "#fff" : "#8f8f8f",
                 fontWeight: mobileTab === tab ? 700 : 400, fontSize: "0.85rem",
                 cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
                 textTransform: "capitalize",
@@ -541,9 +547,7 @@ function MobileMap({ places, selected, userPos, onSelect }) {
       center: [19.22, 73.78], zoom: 10, zoomControl: false,
     });
     L.control.zoom({ position: "bottomright" }).addTo(mapInstance.current);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>', maxZoom: 20,
-    }).addTo(mapInstance.current);
+    L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(mapInstance.current);
 
     places.forEach(place => {
       const color  = CATEGORIES[place.category]?.color || "#ff6b00";
@@ -601,7 +605,7 @@ function SelectedBar({ selected, userPos, onClose }) {
       <span style={{ fontSize: "1.6rem" }}>{selected.emoji}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ color: "#fff", fontWeight: 700, fontSize: "0.88rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{selected.name}</div>
-        <div style={{ color: "#555", fontSize: "0.74rem", marginTop: "1px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{selected.desc}</div>
+        <div style={{ color: "#8f8f8f", fontSize: "0.74rem", marginTop: "1px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{selected.desc}</div>
         {dist !== null && (
           <div style={{ color: "#4a9eff", fontSize: "0.72rem", marginTop: "2px", fontWeight: 600 }}>
             📍 {formatDist(dist)} from you
@@ -611,7 +615,7 @@ function SelectedBar({ selected, userPos, onClose }) {
       <span style={{ padding: "0.18rem 0.55rem", borderRadius: "999px", fontSize: "0.65rem", fontWeight: 700, background: `${color}22`, color, border: `1px solid ${color}44`, textTransform: "uppercase", letterSpacing: "0.07em", whiteSpace: "nowrap" }}>
         {CATEGORIES[selected.category]?.label}
       </span>
-      <button onClick={onClose} style={{ background: "none", border: "none", color: "#444", cursor: "pointer", fontSize: "0.9rem", padding: "0 2px", flexShrink: 0 }}>✕</button>
+      <button onClick={onClose} style={{ background: "none", border: "none", color: "#858585", cursor: "pointer", fontSize: "0.9rem", padding: "0 2px", flexShrink: 0 }}>✕</button>
     </div>
   );
 }
@@ -649,7 +653,7 @@ function PlaceCard({ place, selected, index, onClick, userPos }) {
         <div style={{ color: isSelected ? "#fff" : "#ccc", fontWeight: 600, fontSize: "0.83rem", lineHeight: 1.3 }}>
           {place.name}
         </div>
-        <div style={{ color: "#444", fontSize: "0.72rem", marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <div style={{ color: "#858585", fontSize: "0.72rem", marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {place.desc}
         </div>
         {dist !== null && (
