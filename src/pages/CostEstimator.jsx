@@ -26,8 +26,9 @@ export default function CostEstimator() {
   }));
 
   const calculate = () => {
-    // Bus is a shared fare (fixed per trip); car/bike scales per vehicle needed (1 vehicle per 2-4 people)
-    const vehiclesNeeded = form.transport === "bus" ? 1 : Math.ceil(form.people / 4);
+    // Bus is a shared fare (fixed per trip); a car seats 4, a bike seats 2
+    const seats = form.transport === "bike" ? 2 : 4;
+    const vehiclesNeeded = form.transport === "bus" ? 1 : Math.ceil(form.people / seats);
     const transportCost = COSTS.transport[form.transport] * form.days * vehiclesNeeded;
     const stayCost      = COSTS.stay[form.stay] * form.days * Math.ceil(form.people / 2);
     const foodCost      = COSTS.food[form.food] * form.days * form.people;
@@ -144,7 +145,7 @@ export default function CostEstimator() {
                 ))}
               </div>
               <div style={styles.tip}>
-                 Carry extra ₹{fmt(Math.round(result.total * 0.15))} as contingency (15%)
+                 Carry extra {fmt(Math.round(result.total * 0.15))} as contingency (15%)
               </div>
             </div>
           ) : (
