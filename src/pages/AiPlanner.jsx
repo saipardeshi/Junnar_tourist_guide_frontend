@@ -80,7 +80,6 @@ export default function AiPlanner() {
   const [days, setDays]         = useState(2);
   const [selectedIds, setSelectedIds] = useState([]);
   const [itinerary, setItinerary]     = useState([]);
-  const [generating, setGenerating]   = useState(false);
   const [revealed, setRevealed]       = useState(false);
 
   useEffect(() => {
@@ -94,17 +93,15 @@ export default function AiPlanner() {
     prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
   );
 
+  // The plan comes from simple rules (generateItinerary above), so it is ready instantly.
+  // There used to be a fake 1.5-second "Generating..." pause here, which only pretended to think.
   const handleGenerate = () => {
-    setGenerating(true);
     const chosen = selectedIds.length > 0
       ? allPlaces.filter(p => selectedIds.includes(p.id))
       : allPlaces;
-    setTimeout(() => {
-      setItinerary(generateItinerary(chosen, days, style));
-      setGenerating(false);
-      setStep(4);
-      setTimeout(() => setRevealed(true), 80);
-    }, 1500);
+    setItinerary(generateItinerary(chosen, days, style));
+    setStep(4);
+    setTimeout(() => setRevealed(true), 80);
   };
 
   const reset = () => {
@@ -135,7 +132,7 @@ export default function AiPlanner() {
 
       {/* Header */}
       <div style={S.header}>
-        <p style={S.tag}>AI-POWERED</p>
+        <p style={S.tag}>PLAN YOUR TRIP</p>
         <h1 style={S.title}>ITINERARY <span style={{ color: "#ff6b00" }}>PLANNER</span></h1>
         <p style={S.sub}>Get a day-by-day Junnar trip plan personalised to your travel style</p>
       </div>
@@ -247,7 +244,7 @@ export default function AiPlanner() {
                     <span style={{ color: isSelected ? "#ff6b00" : isPref ? "#a87050" : "#8f8f8f", fontWeight: 600, fontSize: "0.85rem" }}>
                       {place.name}
                     </span>
-                    <span style={{ fontSize: "0.68rem", color: isSelected ? "rgba(255,107,0,0.7)" : "#444" }}>
+                    <span style={{ fontSize: "0.68rem", color: isSelected ? "rgba(255,107,0,0.7)" : "#858585" }}>
                       {place.category}
                     </span>
                     {isPref && !isSelected && (
@@ -260,12 +257,8 @@ export default function AiPlanner() {
           )}
           <div style={S.btnRow}>
             <button style={S.secondaryBtn} onClick={() => setStep(2)}>← Back</button>
-            <button style={S.primaryBtn} onClick={handleGenerate} disabled={generating}>
-              {generating ? (
-                <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <span style={{ animation: "pulse 1s infinite" }}>✨</span> Generating...
-                </span>
-              ) : "✨ Generate Itinerary"}
+            <button style={S.primaryBtn} onClick={handleGenerate}>
+              ✨ Generate Itinerary
             </button>
           </div>
         </div>

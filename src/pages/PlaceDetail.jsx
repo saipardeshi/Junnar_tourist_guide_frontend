@@ -324,7 +324,7 @@ export default function PlaceDetail() {
           <div style={styles.actionCard}>
             <h3 style={styles.actionTitle}>Plan Your Visit</h3>
             <button style={styles.planBtn} onClick={() => navigate("/ai-planner")}>
-              ✨ Generate AI Itinerary
+              ✨ Plan an Itinerary
             </button>
             <button style={styles.costBtn} onClick={() => navigate("/cost")}>
               🧮 Estimate Trip Cost
