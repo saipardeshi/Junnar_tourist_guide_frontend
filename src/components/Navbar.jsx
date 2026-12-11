@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { path: "/places",       label: "Explore" },
   { path: "/map",          label: "Map" },
   { path: "/hotels",       label: "Hotels" },
-  { path: "/ai-planner",   label: "AI Planner" },
+  { path: "/ai-planner",   label: "Trip Planner" },
   { path: "/cost",         label: "Budget" },
   { path: "/tips",         label: "Travel Tips" },
   { path: "/events",       label: "Events" },

@@ -155,7 +155,7 @@ export default function Home() {
                 <div className="ft-col-title">Plan</div>
                 <div className="ft-links">
                   <Link className="ft-link" to="/cost">Budget Planner</Link>
-                  <Link className="ft-link" to="/ai-planner">AI Planner</Link>
+                  <Link className="ft-link" to="/ai-planner">Trip Planner</Link>
                   <Link className="ft-link" to="/tips">Best Time to Visit</Link>
                   <Link className="ft-link" to="/map">How to Reach</Link>
                 </div>
