@@ -197,8 +197,8 @@ export default function Herosection() {
 
         .news-wrap { padding: 60px 64px; }
         .news-head { text-align: center; margin-bottom: 36px; }
-        .ncard { background: rgba(240,235,224,0.03); border: 1px solid var(--org-b); border-radius: 20px; overflow: hidden; max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; }
-        .nimg { position: relative; overflow: hidden; min-height: 280px; background: #0d0d0d; user-select: none; touch-action: pan-y; }
+        .ncard { background: rgba(240,235,224,0.03); border: 1px solid var(--org-b); border-radius: 20px; overflow: hidden; max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 440px 1fr; }
+        .nimg { position: relative; overflow: hidden; min-height: 360px; background: #0d0d0d; user-select: none; touch-action: pan-y; }
         .nimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.7s ease; }
         .nimg img.off { opacity: 0; pointer-events: none; } .nimg img.on { opacity: 1; }
         .narr { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.55); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center; transition: background 0.2s; -webkit-tap-highlight-color: transparent; }
@@ -206,7 +206,7 @@ export default function Herosection() {
         .ndots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
         .ndot { height: 6px; width: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); cursor: pointer; transition: background 0.3s, width 0.3s; -webkit-tap-highlight-color: transparent; }
         .ndot.on { background: var(--org); width: 18px; }
-        .nbody { padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+        .nbody { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
         .nlabel { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--org); margin-bottom: 8px; }
         .nhead { font-family: 'Playfair Display', serif; font-size: clamp(15px, 2.2vw, 20px); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 10px; }
         .ntext { font-size: 13px; color: var(--muted); line-height: 1.8; }
@@ -261,6 +261,8 @@ export default function Herosection() {
           .dj-scroll { display: none; }
           .sec { padding: 70px 40px; }
           .news-wrap { padding: 50px 40px; }
+          .ncard { grid-template-columns: 340px 1fr; }
+          .nimg { min-height: 320px; }
           .dj-divider { margin: 0 40px; }
           .gmrt-card { grid-template-columns: 1fr; }
           .gl { padding: 30px 26px 20px; }
@@ -280,7 +282,7 @@ export default function Herosection() {
           .news-wrap { padding: 44px 18px; }
           .dj-divider { margin: 0 18px; }
           .ncard { grid-template-columns: 1fr; }
-          .nimg { min-height: 210px; }
+          .nimg { min-height: 280px; }
           .nbody { padding: 20px 16px; gap: 12px; }
           .nhead { font-size: 16px; }
           .ntext { font-size: 12px; }
