@@ -95,7 +95,7 @@ export default function Herosection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Bebas+Neue&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
           --org: #E8520A; --gold: #C9930C; --bg: transparent; --bg2: #0A0A0Af7;
@@ -191,8 +191,8 @@ export default function Herosection() {
         .sec { padding: 80px 64px; }
         .sec-alt { background: var(--bg2); }
         .stag { display: block; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--org); margin-bottom: 14px; }
-        .stitle { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 52px); font-weight: 700; line-height: 1.15; color: var(--text); }
-        .stitle em { font-style: italic; color: rgba(240,235,224,0.38); }
+        .stitle { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 6vw, 64px); font-weight: 400; letter-spacing: 0.03em; line-height: 1.02; color: var(--text); }
+        .stitle em { font-style: normal; color: var(--org); }
         .slead { font-size: 14px; color: var(--muted); line-height: 1.85; max-width: 620px; margin-top: 14px; font-weight: 300; }
 
         .news-wrap { padding: 60px 64px; }
@@ -208,7 +208,7 @@ export default function Herosection() {
         .ndot.on { background: var(--org); width: 18px; }
         .nbody { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
         .nlabel { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--org); margin-bottom: 8px; }
-        .nhead { font-family: 'Playfair Display', serif; font-size: clamp(15px, 2.2vw, 20px); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 10px; }
+        .nhead { font-family: 'DM Sans', sans-serif; font-size: clamp(15px, 2.2vw, 20px); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 10px; }
         .ntext { font-size: 13px; color: var(--muted); line-height: 1.8; }
         .ntext.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
         .nmore { background: none; border: 1px solid rgba(232,82,10,0.4); color: var(--org); padding: 9px 18px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; width: fit-content; transition: all 0.2s; -webkit-tap-highlight-color: transparent; flex-shrink: 0; }
@@ -220,13 +220,13 @@ export default function Herosection() {
         .tdot { position: absolute; left: -6px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--org); border: 2px solid #0a0a0a; box-shadow: 0 0 0 4px rgba(232,82,10,0.15); }
         .ticon { font-size: 24px; margin-bottom: 10px; } .tera { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--org); margin-bottom: 4px; }
         .tdyn { font-size: 10px; color: rgba(240,235,224,0.28); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-        .ttitle { font-family: 'Playfair Display', serif; font-size: clamp(16px, 2.8vw, 21px); color: var(--text); font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+        .ttitle { font-family: 'DM Sans', sans-serif; font-size: clamp(16px, 2.8vw, 21px); color: var(--text); font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
         .tbody { font-size: 13px; color: var(--muted); line-height: 1.85; font-weight: 300; max-width: 600px; }
 
         .gmrt-card { margin-top: 48px; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, rgba(232,82,10,0.07), rgba(201,147,12,0.04)); border: 1px solid var(--org-b); display: grid; grid-template-columns: 1fr 1fr; }
         .gl { padding: 40px 34px; } .gr { padding: 40px 34px; background: rgba(0,0,0,0.25); border-left: 1px solid rgba(232,82,10,0.1); }
         .gtag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-        .gtitle { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2.8vw, 25px); font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
+        .gtitle { font-family: 'DM Sans', sans-serif; font-size: clamp(18px, 2.8vw, 25px); font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
         .gsub { font-size: 13px; color: var(--muted); line-height: 1.8; }
         .gstats { display: flex; flex-direction: column; gap: 18px; }
         .gstat { border-left: 2px solid rgba(232,82,10,0.4); padding-left: 14px; }
@@ -238,7 +238,7 @@ export default function Herosection() {
         .etab:hover { background: rgba(232,82,10,0.08); border-color: rgba(232,82,10,0.3); color: var(--text); }
         .etab.on { background: rgba(232,82,10,0.14); border-color: rgba(232,82,10,0.5); color: var(--text); }
         .ebody { margin-top: 34px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: start; }
-        .etitle { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2.8vw, 24px); font-weight: 700; color: var(--text); margin-bottom: 14px; }
+        .etitle { font-family: 'DM Sans', sans-serif; font-size: clamp(18px, 2.8vw, 24px); font-weight: 700; color: var(--text); margin-bottom: 14px; }
         .etext { font-size: 14px; color: var(--muted); line-height: 1.85; font-weight: 300; }
         .ecards { display: flex; flex-direction: column; gap: 12px; }
         .ecard { background: rgba(240,235,224,0.03); border: 1px solid rgba(240,235,224,0.07); border-radius: 12px; padding: 15px 16px; transition: border-color 0.25s, background 0.25s; }
